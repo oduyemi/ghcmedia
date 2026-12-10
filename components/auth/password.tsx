@@ -97,10 +97,7 @@ export function PasswordForm({ mode }: PasswordFormProps) {
       setSuccess(true);
 
       if (isSetup) {
-        // Setup endpoint should create the authenticated cookie.
-        router.replace(
-          result?.user?.role === "admin" ? "/admin" : "/portal",
-        );
+        router.replace("/portal");
         router.refresh();
       }
     } catch {

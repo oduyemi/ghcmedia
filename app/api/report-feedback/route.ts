@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
                   message: `A visitor submitted feedback on "${report.title}".`,
                   resourceType: "REPORT_FEEDBACK",
                   resourceId: feedback._id,
-                  href: `/admin/ratings/${report._id}`,
+                  href: `/portal/ratings/${report._id}`,
                   eventKey,
                   read: false,
                   readAt: null,

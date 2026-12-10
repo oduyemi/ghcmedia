@@ -22,7 +22,13 @@ var assessmentScoreSchema = new mongoose_1.Schema({
         required: true,
         min: 1,
         max: 5,
-        validate: Number.isInteger
+        validate: {
+            validator: function (value) {
+                return Number.isFinite(value) &&
+                    Math.round(value * 10) === value * 10;
+            },
+            message: "Score must be between 1 and 5, in increments of 0.1."
+        }
     },
     comment: {
         type: String,
@@ -59,25 +65,124 @@ var assessmentSchema = new mongoose_1.Schema({
         index: true
     },
     status: {
-        type: String, "enum": ["DRAFT", "SUBMITTED", "PENDING_REVIEW", "APPROVED", "REJECTED"], "default": "DRAFT", required: true, index: true
+        type: String,
+        "enum": ["DRAFT", "SUBMITTED", "PENDING_REVIEW", "APPROVED", "REJECTED"],
+        "default": "DRAFT",
+        required: true,
+        index: true
     },
-    templateId: { type: mongoose_1.Schema.Types.ObjectId, ref: "AssessmentTemplate", required: true },
-    templateVersion: { type: Number, required: true, min: 1, validate: Number.isInteger },
-    subjectUserId: { type: mongoose_1.Schema.Types.ObjectId, ref: "User", required: true, index: true },
-    assessorUserId: { type: mongoose_1.Schema.Types.ObjectId, ref: "User", required: true, index: true },
-    serviceOccurrenceId: { type: mongoose_1.Schema.Types.ObjectId, ref: "ServiceOccurrence", "default": null, index: true },
-    cameraPosition: { type: String, "enum": ["MASTER_CAM_1", "MASTER_CAM_2", "ROVE_CAM", "CRANE_CAM"], "default": null },
-    periodStart: { type: Date, "default": null }, periodEnd: { type: Date, "default": null },
-    previousAssessmentId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Assessment", "default": null },
-    criteriaScores: { type: [assessmentScoreSchema], "default": [] },
-    totalScore: { type: Number, min: 0, "default": null }, maximumScore: { type: Number, min: 1, "default": null },
-    percentage: { type: Number, min: 0, max: 100, "default": null },
-    ratingBand: { type: String, "enum": ["Excellent", "Very Good", "Good", "Fair", "Needs Improvement"], "default": null },
-    keyStrengths: { type: String, trim: true, "default": "", maxlength: 5000 }, areasForImprovement: { type: String, trim: true, "default": "", maxlength: 5000 },
-    specificFeedback: { type: String, trim: true, "default": "", maxlength: 5000 }, actionPlan: { type: String, trim: true, "default": "", maxlength: 5000 },
-    followUps: { type: [assessmentFollowUpSchema], "default": [] }, reviewSummary: { type: String, trim: true, "default": "", maxlength: 5000 },
-    submittedAt: { type: Date, "default": null }, reviewedAt: { type: Date, "default": null },
-    reviewedBy: { type: mongoose_1.Schema.Types.ObjectId, ref: "User", "default": null }
+    templateId: {
+        type: mongoose_1.Schema.Types.ObjectId,
+        ref: "AssessmentTemplate",
+        required: true
+    },
+    templateVersion: {
+        type: Number,
+        required: true,
+        min: 1,
+        validate: Number.isInteger
+    },
+    subjectUserId: {
+        type: mongoose_1.Schema.Types.ObjectId,
+        ref: "User",
+        required: true,
+        index: true
+    },
+    assessorUserId: {
+        type: mongoose_1.Schema.Types.ObjectId,
+        ref: "User",
+        required: true,
+        index: true
+    },
+    serviceOccurrenceId: {
+        type: mongoose_1.Schema.Types.ObjectId,
+        ref: "ServiceOccurrence",
+        "default": null,
+        index: true
+    },
+    cameraPosition: {
+        type: String,
+        "enum": ["MASTER_CAM_1", "MASTER_CAM_2", "ROVE_CAM", "CRANE_CAM"],
+        "default": null
+    },
+    periodStart: { type: Date, "default": null },
+    periodEnd: { type: Date, "default": null },
+    previousAssessmentId: {
+        type: mongoose_1.Schema.Types.ObjectId,
+        ref: "Assessment",
+        "default": null
+    },
+    criteriaScores: {
+        type: [assessmentScoreSchema],
+        "default": []
+    },
+    totalScore: {
+        type: Number,
+        min: 0,
+        "default": null
+    },
+    maximumScore: {
+        type: Number,
+        min: 1,
+        "default": null
+    },
+    percentage: {
+        type: Number,
+        min: 0,
+        max: 100,
+        "default": null
+    },
+    ratingBand: {
+        type: String,
+        "enum": ["Excellent", "Very Good", "Good", "Fair", "Needs Improvement"],
+        "default": null
+    },
+    keyStrengths: {
+        type: String,
+        trim: true,
+        "default": "",
+        maxlength: 5000
+    },
+    areasForImprovement: {
+        type: String,
+        trim: true,
+        "default": "",
+        maxlength: 5000
+    },
+    specificFeedback: {
+        type: String, trim: true,
+        "default": "",
+        maxlength: 5000
+    },
+    actionPlan: {
+        type: String,
+        trim: true,
+        "default": "",
+        maxlength: 5000
+    },
+    followUps: {
+        type: [assessmentFollowUpSchema],
+        "default": []
+    },
+    reviewSummary: {
+        type: String,
+        trim: true,
+        "default": "",
+        maxlength: 5000
+    },
+    submittedAt: {
+        type: Date,
+        "default": null
+    },
+    reviewedAt: {
+        type: Date,
+        "default": null
+    },
+    reviewedBy: {
+        type: mongoose_1.Schema.Types.ObjectId,
+        ref: "User",
+        "default": null
+    }
 }, { timestamps: true });
 assessmentSchema.pre("validate", function () {
     if (this.periodStart && this.periodEnd && this.periodEnd < this.periodStart)

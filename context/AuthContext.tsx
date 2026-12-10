@@ -1,21 +1,15 @@
 "use client";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 
 export type UserRole = "member" | "admin";
-
 
 export interface AuthUser {
   _id: string;
   fname: string;
   lname: string;
   email: string;
+  phone?: string | null;
   role: UserRole;
   image?: string | null;
   firstLogin?: boolean;

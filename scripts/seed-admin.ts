@@ -18,7 +18,6 @@ const MIN_PASSWORD_LENGTH = 8;
 const BCRYPT_ROUNDS = 12;
 
 async function seedAdmin(): Promise<void> {
-  // Validate required configuration before connecting to MongoDB.
   if (!MONGODB_URI?.trim()) {
     throw new Error(
       "MONGODB_URI is not defined. Check your .env.local file."

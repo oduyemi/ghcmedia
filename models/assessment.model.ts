@@ -30,6 +30,7 @@ export interface IAssessment extends Document {
   assessorUserId: Types.ObjectId; 
   serviceOccurrenceId?: Types.ObjectId | null;
   cameraPosition?: CameraPosition | null; 
+  onCameraMinutes?: number | null;
   periodStart?: Date | null; 
   periodEnd?: Date | null; 
   previousAssessmentId?: Types.ObjectId | null;
@@ -56,78 +57,194 @@ const assessmentScoreSchema = new Schema<IAssessmentScore>({
     type: String, 
     required: true, 
     trim: true 
-}, 
-label: { 
+  }, 
+  label: { 
+      type: String, 
+      required: true, 
+      trim: true 
+  },
+    description: { 
+      type: String, 
+      trim: true, default: "", 
+      maxlength: 1000 
+  }, 
+  score: {
+    type: Number,
+    required: true,
+    min: 1,
+    max: 5,
+    validate: {
+      validator: (value: number) =>
+        Number.isFinite(value) &&
+        Math.round(value * 10) === value * 10,
+      message: "Score must be between 1 and 5, in increments of 0.1.",
+    },
+  },
+    comment: { 
+      type: String, 
+      trim: true, 
+      default: "", 
+      maxlength: 2000 
+  },
+  }, { _id: false });
+  
+  const assessmentFollowUpSchema = new Schema<IAssessmentFollowUp>({
+    recommendation: { 
+      type: String, 
+      required: true, 
+      trim: true, 
+      maxlength: 2000 
+  },
+    status: { 
+      type: String, 
+      enum: ["OPEN", "IN_PROGRESS", "COMPLETED", "CARRIED_FORWARD"], 
+      default: "OPEN", 
+      required: true 
+  },
+    evidence: { 
+      type: String, 
+      trim: true, default: "", 
+      maxlength: 2000 }, 
+      dueDate: { type: Date, default: null },
+  }, { _id: false });
+  
+  const assessmentSchema = new Schema<IAssessment>({
+    kind: { 
+      type: String, 
+      enum: ["CAMERA_TECHNICAL", "MONTHLY_PERFORMANCE"], 
+      required: true, 
+      index: true 
+  },
+  status: { 
     type: String, 
+    enum: ["DRAFT", "SUBMITTED", "PENDING_REVIEW", "APPROVED", "REJECTED"], 
+    default: "DRAFT", 
     required: true, 
-    trim: true 
-},
-  description: { 
-    type: String, 
-    trim: true, default: "", 
-    maxlength: 1000 
-}, 
-score: { 
+    index: true 
+  },
+  templateId: { 
+    type: Schema.Types.ObjectId, 
+    ref: "AssessmentTemplate", 
+    required: true 
+  },
+  templateVersion: { 
     type: Number, 
     required: true, 
     min: 1, 
-    max: 5, 
     validate: Number.isInteger 
-},
-  comment: { 
+  },
+  subjectUserId: { 
+    type: Schema.Types.ObjectId, 
+    ref: "User", 
+    required: true, 
+    index: true 
+  },
+  assessorUserId: { 
+    type: Schema.Types.ObjectId, 
+    ref: "User", 
+    required: true, 
+    index: true 
+  },
+  serviceOccurrenceId: { 
+    type: Schema.Types.ObjectId, 
+    ref: "ServiceOccurrence", 
+    default: null, 
+    index: true 
+  },
+  cameraPosition: { 
+    type: String, 
+    enum: ["MASTER_CAM_1", "MASTER_CAM_2", "ROVE_CAM", "CRANE_CAM"], 
+    default: null 
+  },
+  onCameraMinutes: {
+    type: Number,
+    min: 0,
+    default: null,
+    validate: {
+      validator: (value: number | null) =>
+        value == null ||
+        (Number.isInteger(value) && value >= 0),
+      message: "On-camera duration must be a non-negative whole number.",
+    },
+  },
+  periodStart: { type: Date, default: null }, 
+  periodEnd: { type: Date, default: null },
+  previousAssessmentId: { 
+    type: Schema.Types.ObjectId, 
+    ref: "Assessment", 
+    default: null 
+  },
+  criteriaScores: { 
+    type: [assessmentScoreSchema], 
+    default: [] 
+  },
+  totalScore: { 
+    type: Number, 
+    min: 0, 
+    default: null 
+  }, 
+  maximumScore: { 
+    type: Number, 
+    min: 1, 
+    default: null 
+  },
+  percentage: { 
+    type: Number, 
+    min: 0, 
+    max: 100, 
+    default: null 
+  },
+  ratingBand: { 
+    type: String, 
+    enum: ["Excellent", "Very Good", "Good", "Fair", "Needs Improvement"], 
+    default: null 
+  },
+  keyStrengths: { 
     type: String, 
     trim: true, 
     default: "", 
-    maxlength: 2000 
-},
-}, { _id: false });
-
-const assessmentFollowUpSchema = new Schema<IAssessmentFollowUp>({
-  recommendation: { 
+    maxlength: 5000 
+  }, 
+  areasForImprovement: { 
     type: String, 
-    required: true, 
     trim: true, 
-    maxlength: 2000 
-},
-  status: { 
+    default: "", 
+    maxlength: 5000 
+  },
+  specificFeedback: { 
+    type: String, trim: true, 
+    default: "", 
+    maxlength: 5000 
+  }, 
+  actionPlan: { 
     type: String, 
-    enum: ["OPEN", "IN_PROGRESS", "COMPLETED", "CARRIED_FORWARD"], 
-    default: "OPEN", 
-    required: true 
-},
-  evidence: { 
+    trim: true, 
+    default: "", 
+    maxlength: 5000 
+  },
+  followUps: { 
+    type: [assessmentFollowUpSchema], 
+    default: [] 
+  }, 
+  reviewSummary: { 
     type: String, 
-    trim: true, default: "", 
-    maxlength: 2000 }, 
-    dueDate: { type: Date, default: null },
-}, { _id: false });
-
-const assessmentSchema = new Schema<IAssessment>({
-  kind: { 
-    type: String, 
-    enum: ["CAMERA_TECHNICAL", "MONTHLY_PERFORMANCE"], 
-    required: true, 
-    index: true 
-},
-  status: { 
-    type: String, enum: ["DRAFT", "SUBMITTED", "PENDING_REVIEW", "APPROVED", "REJECTED"], default: "DRAFT", required: true, index: true },
-  templateId: { type: Schema.Types.ObjectId, ref: "AssessmentTemplate", required: true },
-  templateVersion: { type: Number, required: true, min: 1, validate: Number.isInteger },
-  subjectUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
-  assessorUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
-  serviceOccurrenceId: { type: Schema.Types.ObjectId, ref: "ServiceOccurrence", default: null, index: true },
-  cameraPosition: { type: String, enum: ["MASTER_CAM_1", "MASTER_CAM_2", "ROVE_CAM", "CRANE_CAM"], default: null },
-  periodStart: { type: Date, default: null }, periodEnd: { type: Date, default: null },
-  previousAssessmentId: { type: Schema.Types.ObjectId, ref: "Assessment", default: null },
-  criteriaScores: { type: [assessmentScoreSchema], default: [] },
-  totalScore: { type: Number, min: 0, default: null }, maximumScore: { type: Number, min: 1, default: null },
-  percentage: { type: Number, min: 0, max: 100, default: null },
-  ratingBand: { type: String, enum: ["Excellent", "Very Good", "Good", "Fair", "Needs Improvement"], default: null },
-  keyStrengths: { type: String, trim: true, default: "", maxlength: 5000 }, areasForImprovement: { type: String, trim: true, default: "", maxlength: 5000 },
-  specificFeedback: { type: String, trim: true, default: "", maxlength: 5000 }, actionPlan: { type: String, trim: true, default: "", maxlength: 5000 },
-  followUps: { type: [assessmentFollowUpSchema], default: [] }, reviewSummary: { type: String, trim: true, default: "", maxlength: 5000 },
-  submittedAt: { type: Date, default: null }, reviewedAt: { type: Date, default: null },
-  reviewedBy: { type: Schema.Types.ObjectId, ref: "User", default: null },
+    trim: true, 
+    default: "", 
+    maxlength: 5000 
+  },
+  submittedAt: { 
+    type: Date, 
+    default: null 
+  }, 
+  reviewedAt: { 
+    type: Date, 
+    default: null 
+  },
+  reviewedBy: { 
+    type: Schema.Types.ObjectId, 
+    ref: "User", 
+    default: null 
+  },
 }, { timestamps: true });
 
 assessmentSchema.pre("validate", function () {

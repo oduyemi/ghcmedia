@@ -73,7 +73,7 @@ export const LoginForm = () => {
         return;
       }
 
-      router.replace(role === "admin" ? "/admin" : "/portal");
+      router.replace("/portal");
       router.refresh();
     } catch {
       setError(

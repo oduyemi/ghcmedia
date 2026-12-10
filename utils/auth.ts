@@ -185,12 +185,10 @@ export function clearAuthCookie(response: NextResponse) {
 export async function handleLogin(req: Request) {
   try {
     const secret = process.env.JWT_SECRET;
-
     if (!secret || secret.length < 32) {
       console.error(
         "JWT_SECRET must be configured with at least 32 characters."
       );
-
       return NextResponse.json(
         { error: "Authentication is temporarily unavailable." },
         { status: 500 }
@@ -198,7 +196,6 @@ export async function handleLogin(req: Request) {
     }
 
     let body: unknown;
-
     try {
       body = await req.json();
     } catch {
@@ -219,7 +216,6 @@ export async function handleLogin(req: Request) {
         { status: 400 }
       );
     }
-
     const { email, password } = body as {
       email: unknown;
       password: unknown;
@@ -238,7 +234,6 @@ export async function handleLogin(req: Request) {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-
     const user = await User.findOne({
       email: normalizedEmail,
     }).select("+password");
@@ -255,7 +250,6 @@ export async function handleLogin(req: Request) {
 
     user.lastLogin = new Date();
     await user.save();
-
     const token = await createAuthToken({
       userId: user._id.toString(),
       role: user.role,

@@ -12,6 +12,7 @@ export interface IUser extends Document {
   role: UserRole;
   image?: string | null;
   imagePublicId?: string | null;
+  isPlaceholder: boolean;
   sessionVersion: number;
   firstLogin: boolean;
   lastLogin?: Date | null;
@@ -68,6 +69,11 @@ const userSchema = new Schema<IUser>(
       type: String,
       default: null,
       trim: true,
+    },
+    isPlaceholder: {
+      type: Boolean,
+      default: false,
+      required: true,
     },
     imagePublicId: {
       type: String,

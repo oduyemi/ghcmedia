@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowUpRight,
   AudioLines,
-  Camera,
   Check,
   Clapperboard,
   Globe,
@@ -29,11 +28,10 @@ export const metadata: Metadata = {
 };
 
 const mediaRoles = [
-  { icon: Camera, label: "Photography", number: "01" },
-  { icon: Video, label: "Videography", number: "02" },
-  { icon: AudioLines, label: "Production", number: "03" },
-  { icon: Radio, label: "Livestream", number: "04" },
-  { icon: Globe, label: "Digital & Software", number: "05" },
+  { icon: Video, label: "Videography", number: "01" },
+  { icon: AudioLines, label: "Production", number: "02" },
+  { icon: Radio, label: "Livestream", number: "03" },
+  { icon: Globe, label: "Digital & Software", number: "04" },
 ];
 
 export default function Login() {
@@ -159,7 +157,7 @@ export default function Login() {
                   Our creative disciplines
                 </p>
                 <span className="text-[10px] tabular-nums text-white/35">
-                  01 — 05
+                  01 — 04
                 </span>
               </div>
 

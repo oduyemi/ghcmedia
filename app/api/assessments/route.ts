@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 import { dbConnect } from "@/utils/db";
 import ServiceOccurrence from "@/models/serviceOccurence.model";
 import Assessment from "@/models/assessment.model";
-import AssessmentTemplate, { type IAssessmentCriterion } from "@/models/assessmentTemplate.model";
+import AssessmentTemplate, { type IAssessmentTemplateCriterion } from "@/models/assessmentTemplate.model";
 import User from "@/models/user.model";
 import Notification from "@/models/notification.model";
 import { authorize, getAdmins } from "@/utils/reporting";
@@ -17,6 +17,374 @@ function ratingBand(percentage: number) {
   if (percentage >= 60) return "Fair";
   return "Needs Improvement";
 }
+
+
+export async function GET(request: Request) {
+  try {
+    const { user, forbidden } = await authorize(["admin"]);
+
+    if (forbidden) return forbidden;
+
+    if (!user) {
+      return NextResponse.json(
+        { error: "Authentication required." },
+        { status: 401 }
+      );
+    }
+
+    await dbConnect();
+
+    const { searchParams } = new URL(request.url);
+
+    const status = searchParams.get("status");
+    const kind = searchParams.get("kind");
+    const serviceOccurrenceId = searchParams.get(
+      "serviceOccurrenceId"
+    );
+    const subjectUserId = searchParams.get("subjectUserId");
+    const from = searchParams.get("from");
+    const to = searchParams.get("to");
+
+    const validStatuses = [
+      "DRAFT",
+      "SUBMITTED",
+      "PENDING_REVIEW",
+      "APPROVED",
+      "REJECTED",
+    ];
+
+    const validKinds = [
+      "CAMERA_TECHNICAL",
+      "MONTHLY_PERFORMANCE",
+    ];
+
+    if (status && !validStatuses.includes(status)) {
+      return NextResponse.json(
+        { error: "Invalid assessment status." },
+        { status: 400 }
+      );
+    }
+
+    if (kind && !validKinds.includes(kind)) {
+      return NextResponse.json(
+        { error: "Invalid assessment kind." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      serviceOccurrenceId &&
+      !mongoose.isValidObjectId(serviceOccurrenceId)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid service occurrence ID." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      subjectUserId &&
+      !mongoose.isValidObjectId(subjectUserId)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid subject user ID." },
+        { status: 400 }
+      );
+    }
+
+    const dateFilter: {
+      $gte?: Date;
+      $lte?: Date;
+    } = {};
+
+    if (from) {
+      const fromDate = new Date(from);
+
+      if (Number.isNaN(fromDate.getTime())) {
+        return NextResponse.json(
+          { error: "Invalid start date." },
+          { status: 400 }
+        );
+      }
+
+      dateFilter.$gte = fromDate;
+    }
+
+    if (to) {
+      const toDate = new Date(to);
+
+      if (Number.isNaN(toDate.getTime())) {
+        return NextResponse.json(
+          { error: "Invalid end date." },
+          { status: 400 }
+        );
+      }
+
+      dateFilter.$lte = toDate;
+    }
+
+    if (
+      dateFilter.$gte &&
+      dateFilter.$lte &&
+      dateFilter.$gte > dateFilter.$lte
+    ) {
+      return NextResponse.json(
+        { error: "Start date cannot be after end date." },
+        { status: 400 }
+      );
+    }
+
+    const filter: Record<string, unknown> = {};
+
+    if (status) filter.status = status;
+    if (kind) filter.kind = kind;
+
+    if (serviceOccurrenceId) {
+      filter.serviceOccurrenceId = serviceOccurrenceId;
+    }
+
+    if (subjectUserId) {
+      filter.subjectUserId = subjectUserId;
+    }
+
+    if (Object.keys(dateFilter).length > 0) {
+      filter.createdAt = dateFilter;
+    }
+
+    const assessments = await Assessment.find(filter)
+      .sort({ createdAt: -1 })
+      .populate({
+        path: "subjectUserId",
+        select: "fname lname email image isPlaceholder",
+      })
+      .populate({
+        path: "assessorUserId",
+        select: "fname lname email image",
+      })
+      .populate({
+        path: "reviewedBy",
+        select: "fname lname",
+      })
+      .populate({
+        path: "serviceOccurrenceId",
+        select:
+          "serviceType serviceDateKey startsAt endsAt status title specialProgrammeId",
+        populate: {
+          path: "specialProgrammeId",
+          select: "title",
+        },
+      })
+      .populate({
+        path: "templateId",
+        select: "name kind frequency version",
+      })
+      .lean();
+
+    const records = assessments.map((assessment) => {
+      const subject = assessment.subjectUserId as unknown as
+        | {
+            _id: unknown;
+            fname?: string;
+            lname?: string;
+            email?: string;
+            image?: string | null;
+            isPlaceholder?: boolean;
+          }
+        | null;
+
+      const assessor = assessment.assessorUserId as unknown as
+        | {
+            _id: unknown;
+            fname?: string;
+            lname?: string;
+            email?: string;
+            image?: string | null;
+          }
+        | null;
+
+      const reviewer = assessment.reviewedBy as unknown as
+        | {
+            _id: unknown;
+            fname?: string;
+            lname?: string;
+          }
+        | null;
+
+      const occurrence =
+        assessment.serviceOccurrenceId as unknown as
+          | {
+              _id: unknown;
+              serviceType: string;
+              serviceDateKey: string;
+              startsAt: Date;
+              endsAt?: Date | null;
+              status: string;
+              title?: string | null;
+              specialProgrammeId?: {
+                title?: string;
+              } | null;
+            }
+          | null;
+
+      const template = assessment.templateId as unknown as
+        | {
+            _id: unknown;
+            name?: string;
+            kind?: string;
+            frequency?: string;
+            version?: number;
+          }
+        | null;
+
+      const serviceStart = occurrence?.startsAt
+        ? new Date(occurrence.startsAt)
+        : null;
+
+      const serviceEnd = occurrence?.endsAt
+        ? new Date(occurrence.endsAt)
+        : null;
+
+      let serviceDurationMinutes: number | null = null;
+
+      if (serviceStart && serviceEnd) {
+        const duration =
+          serviceEnd.getTime() - serviceStart.getTime();
+
+        if (Number.isFinite(duration) && duration >= 0) {
+          serviceDurationMinutes = Math.round(
+            duration / 60000
+          );
+        }
+      }
+
+      const subjectName = subject
+        ? [subject.fname, subject.lname]
+            .filter(Boolean)
+            .join(" ")
+        : "Unknown operator";
+
+      const assessorName = assessor
+        ? [assessor.fname, assessor.lname]
+            .filter(Boolean)
+            .join(" ")
+        : "Unknown assessor";
+
+      const reviewerName = reviewer
+        ? [reviewer.fname, reviewer.lname]
+            .filter(Boolean)
+            .join(" ")
+        : null;
+
+      const programmeTitle =
+        occurrence?.specialProgrammeId?.title?.trim();
+
+      const serviceTitle =
+        programmeTitle ||
+        occurrence?.title?.trim() ||
+        occurrence?.serviceType
+          ?.replaceAll("_", " ") ||
+        null;
+
+      const cameraLabels: Record<string, string> = {
+        MASTER_CAM_1: "Master Camera 1",
+        MASTER_CAM_2: "Master Camera 2",
+        ROVE_CAM: "Rove Camera",
+        CRANE_CAM: "Crane Camera",
+      };
+
+      return {
+        ...assessment,
+
+        // Stable IDs and populated display information.
+        id: String(assessment._id),
+
+        subjectUserId: subject
+          ? String(subject._id)
+          : String(assessment.subjectUserId),
+
+        assessorUserId: assessor
+          ? String(assessor._id)
+          : String(assessment.assessorUserId),
+
+        subject: subject
+          ? {
+              id: String(subject._id),
+              name: subjectName,
+              email: subject.email ?? null,
+              image: subject.image ?? null,
+              isPlaceholder: subject.isPlaceholder ?? false,
+            }
+          : null,
+
+        assessor: assessor
+          ? {
+              id: String(assessor._id),
+              name: assessorName,
+              email: assessor.email ?? null,
+              image: assessor.image ?? null,
+            }
+          : null,
+
+        reviewer: reviewer
+          ? {
+              id: String(reviewer._id),
+              name: reviewerName,
+            }
+          : null,
+
+        serviceOccurrenceId: occurrence
+          ? String(occurrence._id)
+          : null,
+
+        serviceOccurrence: occurrence
+          ? {
+              id: String(occurrence._id),
+              serviceType: occurrence.serviceType,
+              serviceDateKey: occurrence.serviceDateKey,
+              startsAt: occurrence.startsAt,
+              endsAt: occurrence.endsAt ?? null,
+              status: occurrence.status,
+              title: occurrence.title ?? null,
+              eventTitle: serviceTitle,
+              serviceDurationMinutes,
+            }
+          : null,
+
+        templateId: template
+          ? String(template._id)
+          : String(assessment.templateId),
+
+        template: template
+          ? {
+              id: String(template._id),
+              name: template.name ?? "Assessment template",
+              kind: template.kind ?? null,
+              frequency: template.frequency ?? null,
+              version: template.version ?? null,
+            }
+          : null,
+
+        cameraLabel: assessment.cameraPosition
+          ? cameraLabels[assessment.cameraPosition] ??
+            assessment.cameraPosition
+          : null,
+      };
+    });
+
+    return NextResponse.json({
+      assessments: records,
+      total: records.length,
+    });
+  } catch (error) {
+    console.error("GET ASSESSMENTS ERROR:", error);
+
+    return NextResponse.json(
+      { error: "Unable to retrieve assessments." },
+      { status: 500 }
+    );
+  }
+}
+
 
 export async function POST(request: Request) {
   try {
@@ -70,11 +438,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Assessment subject must be a media team member." }, { status: 400 });
     }
 
-    const criteria: IAssessmentCriterion[] = template.criteria;
+    const criteria: IAssessmentTemplateCriterion[] = template.criteria;
 
-const criteriaMap = new Map<string, IAssessmentCriterion>(
+const criteriaMap = new Map<string, IAssessmentTemplateCriterion>(
   criteria.map(
-    (criterion): [string, IAssessmentCriterion] => [
+    (criterion): [string, IAssessmentTemplateCriterion] => [
       criterion.criterionId,
       criterion,
     ]
@@ -128,7 +496,7 @@ for (const submitted of body.criteriaScores) {
   scores.push({
     criterionId: criterion.criterionId,
     label: criterion.label,
-    description: criterion.description,
+    description: criterion.description ?? undefined,
     score: submitted.score,
     comment:
       typeof submitted.comment === "string"
@@ -194,7 +562,7 @@ if (missingRequired.length > 0) {
         message: `${user!.fname} ${user!.lname} submitted a camera assessment for ${subject._id}.`,
         resourceType: "ASSESSMENT",
         resourceId: assessment._id,
-        href: `/admin/assessments/${assessment._id}`,
+        href: `/portal/assessments/${assessment._id}`,
         eventKey: `ASSESSMENT_SUBMITTED:${assessment._id}:${admin._id}:${eventTime}`,
       });
 
@@ -202,7 +570,7 @@ if (missingRequired.length > 0) {
         await sendEmailWithRetry(
           admin.email,
           "Media assessment submitted for review",
-          `<p>A camera assessment has been submitted for review.</p><p><a href="${process.env.APP_URL || "https://ghcmedia.vercel.app"}/admin/assessments/${assessment._id}">Review assessment</a></p>`
+          `<p>A camera assessment has been submitted for review.</p><p><a href="${process.env.APP_URL || "https://ghcmedia.vercel.app"}/portal/assessments/${assessment._id}">Review assessment</a></p>`
         );
       }
     }));

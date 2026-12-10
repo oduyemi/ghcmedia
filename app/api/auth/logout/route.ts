@@ -2,9 +2,14 @@ import { NextResponse } from "next/server";
 
 
 export async function POST() {
-  const response = NextResponse.json({
-    success: true,
-  });
+  const response = NextResponse.json(
+    { success: true },
+    {
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    }
+  );
 
   response.cookies.set("token", "", {
     httpOnly: true,

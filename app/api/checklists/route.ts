@@ -284,7 +284,7 @@ const items: {
           message: `${user!.fname} ${user!.lname} submitted the preproduction checklist for ${occurrence.title || occurrence.serviceType}.`,
           resourceType: "CHECKLIST",
           resourceId: submission._id,
-          href: `/admin/checklists/${submission._id}`,
+          href: `/portal/checklists/${submission._id}`,
           eventKey: `CHECKLIST_SUBMITTED:${submission._id}:${admin._id}:${eventTime}`,
         });
 
@@ -292,7 +292,7 @@ const items: {
           await sendEmailWithRetry(
             admin.email,
             "Media checklist submitted for review",
-            `<p>A checklist was submitted for <strong>${occurrence.title || occurrence.serviceType}</strong>.</p><p><a href="${process.env.APP_URL || "https://ghcmedia.vercel.app"}/admin/checklists/${submission._id}">Review submission</a></p>`
+            `<p>A checklist was submitted for <strong>${occurrence.title || occurrence.serviceType}</strong>.</p><p><a href="${process.env.APP_URL || "https://ghcmedia.vercel.app"}/portal/checklists/${submission._id}">Review submission</a></p>`
           );
         }
       })
