@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/utils/db";
-import { getCurrentUser, requireRole } from "@/utils/auth";
+import { authorize } from "@/utils/reporting";
 import ReportFeedback from "@/models/reportFeedback.model";
 
 
@@ -11,7 +11,11 @@ const ALLOWED_ROLES = ["admin", "member", "pastor", "other"] as const;
 export async function GET(req: NextRequest) {
   try {
     await dbConnect();
-    const user = await getCurrentUser();
+    const { user, forbidden } = await authorize([...ALLOWED_ROLES]);
+    if (forbidden) {
+      return forbidden;
+    }
+
     if (!user) {
       return NextResponse.json(
         { success: false, message: "Authentication required." },
@@ -19,19 +23,9 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    // 2. Allow authenticated users with supported roles.
-    const forbidden = requireRole(user, [...ALLOWED_ROLES]);
-
-    if (forbidden) {
-      return forbidden;
-    }
-
-    // 3. Parse pagination parameters.
     const searchParams = req.nextUrl.searchParams;
-
     const requestedPage = Number(searchParams.get("page") ?? 1);
     const requestedLimit = Number(searchParams.get("limit") ?? 20);
-
     const page =
       Number.isFinite(requestedPage) && requestedPage > 0
         ? Math.floor(requestedPage)
@@ -43,10 +37,7 @@ export async function GET(req: NextRequest) {
         : 20;
 
     const skip = (page - 1) * limit;
-
-    // 4. Restrict results to the authenticated user's own feedback.
     const filter = { authorId: user._id };
-
     const [feedback, total] = await Promise.all([
       ReportFeedback.find(filter)
         .populate({
@@ -63,7 +54,6 @@ export async function GET(req: NextRequest) {
 
     const totalPages = Math.ceil(total / limit);
 
-    // 5. Return feedback with its associated report details.
     return NextResponse.json(
       {
         success: true,

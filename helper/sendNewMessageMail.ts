@@ -11,7 +11,7 @@ export const sendNewMessageMail = ({
   }) => {
     const portalUrl =
       process.env.NEXT_PUBLIC_PORTAL_URL ||
-      "https://portal.oduyemi.dev";
+      "https://ghcmedia.vercel.app";
   
     const safePreview =
       messagePreview.length > 180

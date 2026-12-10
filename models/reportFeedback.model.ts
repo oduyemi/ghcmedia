@@ -1,22 +1,18 @@
-
-import mongoose, {
-    Schema,
-    Types,
-    model,
-    models,
-    type Document,
-  } from "mongoose";
+import mongoose, { Schema, Types, model, models, type Document } from "mongoose";
   
-  export type ReportFeedbackStatus = "VISIBLE" | "HIDDEN";
+export type ReportFeedbackStatus = "VISIBLE" | "HIDDEN";
   
-  export interface IReportFeedback extends Document {
+export interface IReportFeedback extends Document {
     reportId: Types.ObjectId;
     authorId: Types.ObjectId;
     message: string;
     status: ReportFeedbackStatus;
+    adminResponse?: string | null;
+    respondedBy?: Types.ObjectId | null;
+    respondedAt?: Date | null;
     createdAt: Date;
     updatedAt: Date;
-  }
+}
   
   const reportFeedbackSchema = new Schema<IReportFeedback>(
     {
@@ -44,6 +40,21 @@ import mongoose, {
         enum: ["VISIBLE", "HIDDEN"],
         default: "VISIBLE",
         required: true,
+      },
+      adminResponse: {
+        type: String,
+        trim: true,
+        maxlength: 3000,
+        default: null,
+      },
+      respondedBy: {
+        type: Schema.Types.ObjectId,
+        ref: "User",
+        default: null,
+      },
+      respondedAt: {
+        type: Date,
+        default: null,
       },
     },
     {

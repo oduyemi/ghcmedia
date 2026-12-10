@@ -6,6 +6,8 @@ import ServiceReport from "@/models/serviceReport.model";
 import SpecialProgramme from "@/models/specialProgramme.model";
 import Assessment from "@/models/assessment.model";
 import ChecklistSubmission from "@/models/checklistSubmission.model";
+import { cookies } from "next/headers";
+import { getCurrentUserFromToken } from "@/utils/auth";
 import type {
   ChartPoint,
   OccurrenceListItem,
@@ -42,9 +44,13 @@ function dateLabel(value: string) {
 }
 
 export async function requireHistoryViewer(): Promise<Viewer> {
-  const user = await getCurrentUser();
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
+  const user = await getCurrentUserFromToken(token);
   const viewer = toViewer(user);
-  if (!viewer) throw new Error("UNAUTHENTICATED");
+  if (!viewer) {
+    throw new Error("UNAUTHENTICATED");
+  }
   return viewer;
 }
 

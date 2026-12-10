@@ -22,7 +22,7 @@ export async function PATCH(
     await dbConnect();
 
     // 1. Authenticate the requester.
-    const user = await getCurrentUser();
+    const user = await getCurrentUser(req);
 
     if (!user) {
       return NextResponse.json(

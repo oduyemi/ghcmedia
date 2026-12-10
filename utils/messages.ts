@@ -185,7 +185,9 @@ export async function validateMessageContext(
   };
 }
 
-export async function sendMessage(input: {
+export async function sendMessage(
+  request: Request,
+  input: {
   recipientId: string;
   content: string;
   contextType?: MessageContextType;
@@ -194,7 +196,7 @@ export async function sendMessage(input: {
   serviceReportId?: string;
   replyToId?: string;
 }) {
-  const currentUser = await getCurrentUser() as CurrentUser | null;
+  const currentUser = await getCurrentUser(request) as CurrentUser | null;
 
   if (!currentUser) {
     return { error: "Unauthorized.", status: 401, message: null };

@@ -9,7 +9,7 @@ import { createAuthToken, getCurrentUser, setAuthCookie } from "@/utils/auth";
 export async function PATCH(req: NextRequest) {
   try {
     await dbConnect();
-    const currentUser = await getCurrentUser();
+    const currentUser = await getCurrentUser(req);
     if (!currentUser) {
       return NextResponse.json(
         { error: "Unauthorized." },

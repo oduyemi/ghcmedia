@@ -14,7 +14,7 @@ export async function GET(
 ) {
   try {
     await dbConnect();
-    const user = await getCurrentUser();
+    const user = await getCurrentUser(req);
     if (!user) {
       return NextResponse.json(
         { error: "Authentication required." },

@@ -58,7 +58,7 @@ export async function GET(_: Request, { params }: Context) {
 
 export async function POST(request: NextRequest, { params }: Context) {
   try {
-    const admin = await getCurrentUser();
+    const admin = await getCurrentUser(request);
     const forbidden = requireRole(admin, ["admin"]);
     if (forbidden) return forbidden;
     await dbConnect();

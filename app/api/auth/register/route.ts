@@ -54,7 +54,7 @@ function isValidEmail(email: string): boolean {
 export async function POST(req: NextRequest) {
   try {
     await dbConnect();
-    const currentUser = await getCurrentUser();
+    const currentUser = await getCurrentUser(req);
     if (!currentUser || currentUser.role !== "admin") {
       return NextResponse.json(
         {

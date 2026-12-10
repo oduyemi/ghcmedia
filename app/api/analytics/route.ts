@@ -1,5 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
-import { dbConnect } from "@/utils/db";
+import { NextRequest, NextResponse, connection } from "next/server";import { dbConnect } from "@/utils/db";
 import { authorize } from "@/utils/reporting";
 import Assessment from "@/models/assessment.model";
 import ChecklistSubmission from "@/models/checklistSubmission.model";
@@ -43,6 +42,7 @@ function getBand(score: number) {
 }
 
 export async function GET(request: NextRequest) {
+  await connection();
   try {
     const { user, forbidden } = await authorize(["admin", "member"]);
     if (forbidden) return forbidden;

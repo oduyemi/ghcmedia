@@ -8,8 +8,8 @@ import OperatorPerformance from "@/app/components/dashboard/analyticss/OperatorP
 import ChecklistCompliance from "@/app/components/dashboard/analyticss/ChecklistCompliance";
 
 
-const Dashboard = async () => {
-  const user = await getCurrentUser();
+const Dashboard = async (request: Request) => {
+  const user = await getCurrentUser(request);
   if (!user) {
     redirect("/login?callbackUrl=/portal");
   }

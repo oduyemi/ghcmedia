@@ -16,7 +16,7 @@ export async function PATCH(
     await dbConnect();
     const models = registerModels();
     const Assessment = models.Assessment;
-    const user = await getCurrentUser();
+    const user = await getCurrentUser(request);
     if (!user) {
       return NextResponse.json(
         { success: false, message: "Unauthorised." },

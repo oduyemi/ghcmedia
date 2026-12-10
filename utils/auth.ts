@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
-import { cookies, headers } from "next/headers";
 import { jwtVerify, SignJWT } from "jose";
 import bcrypt from "bcryptjs";
 import User from "@/models/user.model";
-
 
 export type Role = "member" | "admin" | "pastor" | "other";
 
@@ -13,10 +11,10 @@ export interface AuthTokenPayload {
   sessionVersion: number;
   firstLogin: boolean;
 }
+
 const TOKEN_COOKIE = "token";
 const TOKEN_MAX_AGE = 60 * 60 * 24 * 7;
 const JWT_ALGORITHM = "HS256";
-
 
 function getJwtSecret(): Uint8Array {
   const secret = process.env.JWT_SECRET;
@@ -29,7 +27,6 @@ function getJwtSecret(): Uint8Array {
 
   return new TextEncoder().encode(secret);
 }
-
 
 export async function createAuthToken(
   payload: AuthTokenPayload
@@ -47,7 +44,6 @@ export async function createAuthToken(
     .sign(getJwtSecret());
 }
 
-
 export async function verifyToken(
   token: string
 ): Promise<AuthTokenPayload | null> {
@@ -62,7 +58,7 @@ export async function verifyToken(
       "pastor",
       "other",
     ];
-    
+
     if (
       typeof payload.userId !== "string" ||
       payload.sub !== payload.userId ||
@@ -73,6 +69,7 @@ export async function verifyToken(
     }
 
     const sessionVersion = payload.sessionVersion ?? 0;
+
     if (
       typeof sessionVersion !== "number" ||
       !Number.isInteger(sessionVersion) ||
@@ -99,47 +96,47 @@ export async function verifyToken(
   }
 }
 
-export async function getCurrentUser() {
-  const headerList = await headers();
-  const authorization = headerList.get("authorization");
-
+/**
+ * Retrieves the authenticated user from the incoming request.
+ * Supports both Bearer authorization and the HTTP-only token cookie.
+ */
+ export async function getCurrentUser(request: Request) {
+  const authorization = request.headers.get("authorization");
   let token: string | undefined;
-
   if (authorization?.startsWith("Bearer ")) {
     token = authorization.slice(7).trim();
   }
 
   if (!token) {
-    token = (await cookies()).get(TOKEN_COOKIE)?.value;
+    const cookieHeader = request.headers.get("cookie");
+
+    if (cookieHeader) {
+      const authCookie = cookieHeader
+        .split(";")
+        .find((cookie) =>
+          cookie.trim().startsWith(`${TOKEN_COOKIE}=`)
+        );
+
+      if (authCookie) {
+        token = authCookie.trim().slice(TOKEN_COOKIE.length + 1);
+
+        try {
+          token = decodeURIComponent(token);
+        } catch {
+          return null;
+        }
+      }
+    }
   }
 
-  if (!token) {
-    return null;
-  }
-
+  if (!token) return null;
   const decoded = await verifyToken(token);
-
-  if (!decoded) {
-    return null;
-  }
-
-  const user = await User.findById(decoded.userId).select(
-    "-password"
-  );
-
-  if (!user) {
-    return null;
-  }
-
-  if (user.role !== decoded.role) {
-    return null;
-  }
-
+  if (!decoded) return null;
+  const user = await User.findById(decoded.userId).select("-password");
+  if (!user) return null;
+  if (user.role !== decoded.role) return null;
   const currentVersion = user.sessionVersion ?? 0;
-
-  if (currentVersion !== decoded.sessionVersion) {
-    return null;
-  }
+  if (currentVersion !== decoded.sessionVersion) return null;
 
   return user;
 }
@@ -185,10 +182,12 @@ export function clearAuthCookie(response: NextResponse) {
 export async function handleLogin(req: Request) {
   try {
     const secret = process.env.JWT_SECRET;
+
     if (!secret || secret.length < 32) {
       console.error(
         "JWT_SECRET must be configured with at least 32 characters."
       );
+
       return NextResponse.json(
         { error: "Authentication is temporarily unavailable." },
         { status: 500 }
@@ -196,6 +195,7 @@ export async function handleLogin(req: Request) {
     }
 
     let body: unknown;
+
     try {
       body = await req.json();
     } catch {
@@ -216,6 +216,7 @@ export async function handleLogin(req: Request) {
         { status: 400 }
       );
     }
+
     const { email, password } = body as {
       email: unknown;
       password: unknown;
@@ -234,6 +235,7 @@ export async function handleLogin(req: Request) {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
+
     const user = await User.findOne({
       email: normalizedEmail,
     }).select("+password");
@@ -250,6 +252,7 @@ export async function handleLogin(req: Request) {
 
     user.lastLogin = new Date();
     await user.save();
+
     const token = await createAuthToken({
       userId: user._id.toString(),
       role: user.role,
@@ -282,4 +285,17 @@ export async function handleLogin(req: Request) {
       { status: 500 }
     );
   }
+}
+
+
+export async function getCurrentUserFromToken(token?: string) {
+  if (!token) return null;
+  const decoded = await verifyToken(token);
+  if (!decoded) return null;
+  const user = await User.findById(decoded.userId).select("-password");
+  if (!user) return null;
+  if (user.role !== decoded.role) return null;
+  const currentVersion = user.sessionVersion ?? 0;
+  if (currentVersion !== decoded.sessionVersion) return null;
+  return user;
 }

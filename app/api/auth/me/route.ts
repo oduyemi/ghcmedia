@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import { dbConnect } from "@/utils/db";
 import { getCurrentUser } from "@/utils/auth";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     await dbConnect();
-    const user = await getCurrentUser();
+    const user = await getCurrentUser(request);
     if (!user) {
       return NextResponse.json(
         { error: "Unauthorized" },
