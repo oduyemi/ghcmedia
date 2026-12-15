@@ -1,14 +1,8 @@
-
 "use client";
-
 import { useCallback, useEffect, useState } from "react";
 import type { Detail, PageMode, Row } from "@/types/responsibilities";
-
 import ResponsibilitiesHeader from "./ResponsibilitiesHeader";
-import {
-  ResponsibilitiesAlerts,
-  ResponsibilitiesStats,
-} from "./ResponsibilitiesSummary";
+import { ResponsibilitiesAlerts, ResponsibilitiesStats } from "./ResponsibilitiesSummary";
 import ServiceRegister from "./ServiceRegister";
 import ReviewQueue from "./ReviewQueue";
 import ServiceDetailPanel from "./ServiceDetailPanel";
@@ -642,10 +636,7 @@ export default function ResponsibilitiesWorkspace({
 
       {mode === "assigned" && (
         <>
-          <ResponsibilitiesStats
-            rows={rows}
-            mode="assigned"
-          />
+          <ResponsibilitiesStats rows={rows} />
 
           {role === "admin" && (
             <ServiceScheduler
@@ -674,10 +665,7 @@ export default function ResponsibilitiesWorkspace({
 
       {mode === "checklist" && (
         <>
-          <ResponsibilitiesStats
-            rows={rows}
-            mode="checklist"
-          />
+          <ResponsibilitiesStats rows={rows} />
 
           <ServiceRegister
             mode="checklist"
@@ -703,10 +691,7 @@ export default function ResponsibilitiesWorkspace({
 
       {mode === "assessment" && (
         <>
-          <ResponsibilitiesStats
-            rows={rows}
-            mode="assessment"
-          />
+          <ResponsibilitiesStats rows={rows} />
 
           <ServiceRegister
             mode="assessment"
