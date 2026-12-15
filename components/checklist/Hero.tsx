@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -10,7 +11,6 @@ import {
   ClipboardCheck,
   FileBarChart2,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -28,7 +28,8 @@ export const ChecklistHero = () => {
         };
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#0C2340] text-white">
+    <section className="relative isolate overflow-hidden bg-[#0C2340] text-white dark:bg-[#071426] transition-colors duration-300">
+
       {/* Background atmosphere */}
       <div
         aria-hidden="true"
@@ -57,8 +58,7 @@ export const ChecklistHero = () => {
         <div
           className="absolute inset-0 opacity-[0.055]"
           style={{
-            backgroundImage:
-              "radial-gradient(#ffffff 1px, transparent 1px)",
+            backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)",
             backgroundSize: "25px 25px",
           }}
         />
@@ -70,6 +70,7 @@ export const ChecklistHero = () => {
       </div>
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.03fr_0.97fr] lg:gap-8 lg:px-10 lg:pb-24 lg:pt-20">
+
         {/* Copy */}
         <div className="relative z-10 max-w-2xl">
           <motion.h1
@@ -92,7 +93,7 @@ export const ChecklistHero = () => {
 
           <motion.p
             {...reveal(0.3)}
-            className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-[15px] sm:leading-8"
+            className="mt-4 max-w-xl text-sm leading-7 text-slate-300 dark:text-slate-300 sm:text-[15px] sm:leading-8"
           >
             Explore recorded Media Team checklist results across Global
             Harvest Church Maryland, Lagos. Review service readiness,
@@ -124,7 +125,7 @@ export const ChecklistHero = () => {
           <motion.div {...reveal(0.46)} className="mt-9">
             <Link
               href="#reporting"
-              className="group/cta inline-flex min-h-12 items-center gap-3 rounded-xl bg-[#00A3E0] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgba(0,163,224,0.65)] transition-colors duration-200 hover:bg-[#41B6E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DDEFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C2340]"
+              className="group/cta inline-flex min-h-12 items-center gap-3 rounded-xl bg-[#00A3E0] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgba(0,163,224,0.65)] transition-colors duration-200 hover:bg-[#41B6E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DDEFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C2340] dark:focus-visible:ring-offset-[#071426]"
             >
               Explore checklist reports
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 transition-transform duration-200 group-hover/cta:translate-y-0.5">
@@ -165,22 +166,25 @@ export const ChecklistHero = () => {
           >
             {/* Main report card */}
             <div className="relative rounded-[26px] border border-white/15 bg-white/[0.08] p-2.5 shadow-[0_35px_100px_-35px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:rounded-[30px] sm:p-3">
-              <div className="rounded-[20px] border border-white/70 bg-[#F9FCFF] p-5 text-[#0C2340] sm:rounded-[24px] sm:p-7">
+              <div className="rounded-[20px] border border-white/70 dark:border-slate-700 bg-[#F9FCFF] dark:bg-[#111F32] p-5 text-[#0C2340] dark:text-slate-100 shadow-sm dark:shadow-black/20 sm:rounded-[24px] sm:p-7 transition-colors duration-300">
+
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#007FAF]">
+                    <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#007FAF] dark:text-[#41B6E6]">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#00A859]" />
                       Media Team
                     </div>
-                    <h2 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
+
+                    <h2 className="mt-2 text-lg font-bold tracking-tight text-[#0C2340] dark:text-white sm:text-xl">
                       Checklist reports
                     </h2>
-                    <p className="mt-1 text-xs text-slate-500">
+
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                       Service readiness overview
                     </p>
                   </div>
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F7FD] text-[#007FAF]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F7FD] dark:bg-[#163B55] text-[#007FAF] dark:text-[#41B6E6]">
                     <FileBarChart2 className="h-5 w-5" />
                   </div>
                 </div>
@@ -199,8 +203,10 @@ export const ChecklistHero = () => {
                         r="49"
                         fill="none"
                         stroke="#E4EEF4"
+                        className="dark:!stroke-[#30445B]"
                         strokeWidth="9"
                       />
+
                       <motion.circle
                         cx="60"
                         cy="60"
@@ -214,19 +220,17 @@ export const ChecklistHero = () => {
                           strokeDashoffset: 2 * Math.PI * 49,
                         }}
                         animate={{
-                          strokeDashoffset: shouldReduceMotion
-                            ? 2 * Math.PI * 49 * 0.08
-                            : 2 * Math.PI * 49 * 0.08,
+                          strokeDashoffset: 2 * Math.PI * 49 * 0.08,
                         }}
                         transition={{ duration: 1.4, delay: 0.6, ease }}
                       />
                     </svg>
 
                     <div className="text-center">
-                      <span className="block text-2xl font-bold tracking-tight sm:text-3xl">
+                      <span className="block text-2xl font-bold tracking-tight text-[#0C2340] dark:text-white sm:text-3xl">
                         92%
                       </span>
-                      <span className="mt-0.5 block text-[10px] text-slate-500">
+                      <span className="mt-0.5 block text-[10px] text-slate-500 dark:text-slate-400">
                         Completion
                       </span>
                     </div>
@@ -247,20 +251,19 @@ export const ChecklistHero = () => {
                       {
                         label: "Not started",
                         count: "—",
-                        dot: "bg-slate-300",
+                        dot: "bg-slate-300 dark:bg-slate-500",
                       },
                     ].map((item) => (
                       <div
                         key={item.label}
                         className="flex items-center justify-between gap-2 text-xs"
                       >
-                        <span className="flex items-center gap-2 text-slate-600">
-                          <span
-                            className={`h-2 w-2 rounded-full ${item.dot}`}
-                          />
+                        <span className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                          <span className={`h-2 w-2 rounded-full ${item.dot}`} />
                           {item.label}
                         </span>
-                        <span className="font-semibold text-[#0C2340]">
+
+                        <span className="font-semibold text-[#0C2340] dark:text-slate-100">
                           {item.count}
                         </span>
                       </div>
@@ -269,12 +272,12 @@ export const ChecklistHero = () => {
                 </div>
 
                 {/* Decorative bar chart */}
-                <div className="mt-7 border-t border-slate-200 pt-5">
+                <div className="mt-7 border-t border-slate-200 dark:border-slate-700 pt-5">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs font-bold text-[#0C2340]">
+                    <p className="text-xs font-bold text-[#0C2340] dark:text-white">
                       Service readiness
                     </p>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-slate-400 dark:text-slate-500">
                       Reporting overview
                     </span>
                   </div>
@@ -289,9 +292,7 @@ export const ChecklistHero = () => {
                         className="flex h-full flex-1 items-end"
                       >
                         <motion.div
-                          initial={
-                            shouldReduceMotion ? false : { height: "0%" }
-                          }
+                          initial={shouldReduceMotion ? false : { height: "0%" }}
                           animate={{ height: `${height}%` }}
                           transition={{
                             duration: 0.65,
@@ -301,16 +302,17 @@ export const ChecklistHero = () => {
                           className={`w-full rounded-t-md ${
                             index === 5
                               ? "bg-[#00A3E0]"
-                              : "bg-gradient-to-t from-[#41B6E6] to-[#B8EAF9]"
+                              : "bg-gradient-to-t from-[#41B6E6] to-[#B8EAF9] dark:from-[#167DAA] dark:to-[#41B6E6]"
                           }`}
                         />
                       </div>
                     ))}
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between text-[10px] text-slate-400">
+                  <div className="mt-3 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500">
                     <span>Service records</span>
-                    <span className="inline-flex items-center gap-1.5 text-[#007FAF]">
+
+                    <span className="inline-flex items-center gap-1.5 text-[#007FAF] dark:text-[#41B6E6]">
                       <ChartNoAxesColumnIncreasing className="h-3.5 w-3.5" />
                       Review performance
                     </span>
@@ -330,11 +332,12 @@ export const ChecklistHero = () => {
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
             className="absolute -bottom-9 -left-2 z-20 w-[54%] max-w-[240px] sm:-bottom-12 sm:-left-5"
           >
-            <div className="rounded-2xl border border-white/20 bg-[#12365A]/95 p-3.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:rounded-[22px] sm:p-4">
+            <div className="rounded-2xl border border-white/20 bg-[#12365A]/95 dark:bg-[#0A192B]/95 p-3.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:rounded-[22px] sm:p-4">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#00A3E0]/15 text-[#70D8FF]">
-                  <ClipboardCheck className="h-4.5 w-4.5" />
+                  <ClipboardCheck className="h-[18px] w-[18px]" />
                 </div>
+
                 <div className="min-w-0">
                   <p className="truncate text-xs font-bold text-white">
                     Service checklist
@@ -352,6 +355,7 @@ export const ChecklistHero = () => {
                       <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-md bg-[#00A3E0] text-white">
                         <Check className="h-3 w-3" strokeWidth={3} />
                       </span>
+
                       <span className="truncate text-[10px] text-white/80">
                         {label}
                       </span>
@@ -370,16 +374,20 @@ export const ChecklistHero = () => {
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             className="absolute -right-1 bottom-8 z-20 hidden sm:block lg:-right-3"
           >
-            <div className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-[#12365A]/95 px-3.5 py-3 shadow-xl shadow-black/20 backdrop-blur-xl">
+            <div className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-[#12365A]/95 dark:bg-[#0A192B]/95 px-3.5 py-3 shadow-xl shadow-black/20 backdrop-blur-xl">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#00A859]/15 text-[#50D99A]">
                 <ShieldCheck className="h-5 w-5" />
               </span>
+
               <div>
-                <p className="text-xs font-bold text-white">Accountability</p>
+                <p className="text-xs font-bold text-white">
+                  Accountability
+                </p>
                 <p className="mt-0.5 text-[10px] text-slate-400">
                   Recorded results
                 </p>
               </div>
+
               <ArrowUpRight className="ml-1 h-4 w-4 text-[#41B6E6]" />
             </div>
           </motion.div>

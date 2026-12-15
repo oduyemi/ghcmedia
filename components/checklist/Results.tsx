@@ -28,22 +28,22 @@ const statusConfig: Record<
 > = {
   COMPLETED: {
     label: "Completed",
-    className: "border-emerald-200/80 bg-emerald-50 text-emerald-700",
+    className: "border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-300",
     icon: CheckCircle2,
   },
   NOT_COMPLETED: {
     label: "Not completed",
-    className: "border-rose-200/80 bg-rose-50 text-rose-700",
+    className: "border-rose-200/80 bg-rose-50 text-rose-700 dark:border-rose-900/70 dark:bg-rose-950/40 dark:text-rose-300",
     icon: XCircle,
   },
   NOT_APPLICABLE: {
     label: "Not applicable",
-    className: "border-slate-200 bg-slate-100 text-slate-600",
+    className: "border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300",
     icon: MinusCircle,
   },
   PENDING_REVIEW: {
     label: "Pending review",
-    className: "border-amber-200/80 bg-amber-50 text-amber-700",
+    className: "border-amber-200/80 bg-amber-50 text-amber-700 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-300",
     icon: Clock3,
   },
 };
@@ -51,17 +51,17 @@ const statusConfig: Record<
 const submissionConfig = {
   SUBMITTED: {
     label: "Submitted",
-    className: "border-sky-200 bg-sky-50 text-sky-700",
+    className: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900/70 dark:bg-sky-950/40 dark:text-sky-300",
     icon: FileCheck2,
   },
   PENDING_REVIEW: {
     label: "Pending review",
-    className: "border-amber-200 bg-amber-50 text-amber-700",
+    className: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-300",
     icon: Clock3,
   },
   APPROVED: {
     label: "Approved",
-    className: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    className: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-300",
     icon: ShieldCheck,
   },
 } as const;
@@ -94,27 +94,27 @@ export const ChecklistResults = ({
 
           <h2
             id="checklist-results-title"
-            className="mt-2 text-2xl font-bold tracking-[-0.035em] text-[#0C2340] sm:text-3xl"
+            className="mt-2 text-2xl font-bold tracking-[-0.035em] text-[#0C2340] dark:text-slate-100 sm:text-3xl"
           >
             Checklist results
           </h2>
 
-          <p className="mt-2 text-sm leading-6 text-slate-500 sm:leading-7">
+          <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400 sm:leading-7">
             Explore recorded service checklists, review individual item
             statuses, and follow up on areas that need attention.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 self-start rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-sm shadow-slate-900/[0.02] sm:self-auto">
+        <div className="flex items-center gap-3 self-start rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#102137] px-4 py-3 shadow-sm shadow-slate-900/[0.02] dark:shadow-black/20 sm:self-auto">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#00A3E0]/[0.08] text-[#007FAF]">
             <FileCheck2 className="h-4.5 w-4.5" />
           </div>
 
           <div>
-            <p className="text-lg font-bold leading-none tabular-nums text-[#0C2340]">
+            <p className="text-lg font-bold leading-none tabular-nums text-[#0C2340] dark:text-slate-100">
               {records.length}
             </p>
-            <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400">
+            <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500 dark:text-slate-400">
               {records.length === 1 ? "Record" : "Records"}
             </p>
           </div>
@@ -126,22 +126,22 @@ export const ChecklistResults = ({
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-[26px] border border-dashed border-slate-300 bg-white px-6 py-12 text-center sm:py-16"
+          className="relative overflow-hidden rounded-[26px] border border-dashed border-slate-300 dark:border-slate-600 dark:border-slate-600 bg-white dark:bg-[#102137] px-6 py-12 text-center sm:py-16"
         >
           <div
             aria-hidden="true"
             className="absolute -right-12 -top-16 h-40 w-40 rounded-full bg-[#41B6E6]/10 blur-3xl"
           />
 
-          <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#00A3E0]/15 bg-[#00A3E0]/[0.06] text-[#007FAF]">
+          <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#00A3E0]/15 bg-[#00A3E0]/[0.06] dark:bg-[#00A3E0]/[0.10] text-[#007FAF]">
             <FileCheck2 className="h-6 w-6" />
           </div>
 
-          <h3 className="relative mt-5 text-base font-bold text-[#0C2340]">
+          <h3 className="relative mt-5 text-base font-bold text-[#0C2340] dark:text-slate-100">
             No checklist records found
           </h3>
 
-          <p className="relative mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
+          <p className="relative mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
             There are no recorded results for the selected reporting period.
             Try another timeframe if you expected to see records here.
           </p>
@@ -192,10 +192,10 @@ export const ChecklistResults = ({
                   delay: shouldReduceMotion ? 0 : Math.min(index * 0.045, 0.25),
                   ease,
                 }}
-                className={`group/record relative overflow-hidden rounded-[22px] border bg-white transition-colors duration-200 ${
+                className={`group/record relative overflow-hidden rounded-[22px] border bg-white dark:bg-[#102137] transition-colors duration-200 ${
                   isExpanded
                     ? "border-[#00A3E0]/30 shadow-[0_16px_50px_-36px_rgba(12,35,64,0.32)]"
-                    : "border-slate-200/80 shadow-sm shadow-slate-900/[0.025] hover:border-slate-300 hover:shadow-md"
+                    : "border-slate-200 dark:border-slate-700/80 shadow-sm shadow-slate-900/[0.025] dark:shadow-black/20 hover:border-slate-300 dark:border-slate-600 dark:border-slate-600 dark:hover:border-slate-600 hover:shadow-md"
                 }`}
               >
                 {/* Expanded state accent */}
@@ -212,7 +212,7 @@ export const ChecklistResults = ({
                   aria-expanded={isExpanded}
                   aria-controls={`record-details-${record.id}`}
                   onClick={() => toggleRecord(record.id)}
-                  className="flex w-full items-start gap-3.5 p-4 text-left outline-none transition-colors hover:bg-slate-50/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00A3E0] sm:items-center sm:gap-4 sm:p-5"
+                  className="flex w-full items-start gap-3.5 p-4 text-left outline-none transition-colors hover:bg-slate-50 dark:bg-[#14283D]/40 dark:hover:bg-slate-800/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00A3E0] sm:items-center sm:gap-4 sm:p-5"
                 >
                   {/* Record icon */}
                   <motion.span
@@ -233,7 +233,7 @@ export const ChecklistResults = ({
                   {/* Main record information */}
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-[#0C2340] sm:text-base">
+                      <span className="text-sm font-bold text-[#0C2340] dark:text-slate-100 sm:text-base">
                         {getServiceName(effectiveService)}
                       </span>
 
@@ -245,7 +245,7 @@ export const ChecklistResults = ({
                       )}
                     </span>
 
-                    <span className="mt-1.5 block text-xs text-slate-500">
+                    <span className="mt-1.5 block text-xs text-slate-500 dark:text-slate-400">
                       {formatServiceDate(record.serviceDate)}
                     </span>
 
@@ -291,7 +291,7 @@ export const ChecklistResults = ({
                       className={`flex h-8 w-8 items-center justify-center rounded-xl transition-colors ${
                         isExpanded
                           ? "bg-[#00A3E0]/10 text-[#007FAF]"
-                          : "text-slate-400 group-hover/record:bg-slate-100 group-hover/record:text-[#0C2340]"
+                          : "text-slate-400 dark:text-slate-500 dark:text-slate-400 group-hover/record:bg-slate-100 dark:bg-slate-800 group-hover/record:text-[#0C2340] dark:text-slate-100"
                       }`}
                     >
                       <ChevronDown className="h-4 w-4" />
@@ -322,19 +322,19 @@ export const ChecklistResults = ({
                       }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-slate-100 px-4 py-5 sm:px-5 sm:py-6">
+                      <div className="border-t border-slate-100 dark:border-slate-700 px-4 py-5 sm:px-5 sm:py-6">
                         {/* Record summary */}
                         <div className="mb-5 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
                           <div>
                             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#007FAF]">
                               Record breakdown
                             </p>
-                            <h3 className="mt-1 text-sm font-bold text-[#0C2340]">
+                            <h3 className="mt-1 text-sm font-bold text-[#0C2340] dark:text-slate-100">
                               Checklist item details
                             </h3>
                           </div>
 
-                          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-600">
+                          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#14283D] px-3 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                             <SubmissionIcon className="h-3.5 w-3.5" />
                             {submission.label}
                           </span>
@@ -342,13 +342,13 @@ export const ChecklistResults = ({
 
                         {/* Completion summary */}
                         {itemTotal > 0 && (
-                          <div className="mb-5 rounded-2xl border border-slate-200/70 bg-slate-50/60 p-4">
+                          <div className="mb-5 rounded-2xl border border-slate-200 dark:border-slate-700/70 bg-slate-50 dark:bg-[#14283D]/60 dark:bg-[#0D2034] p-4">
                             <div className="flex items-center justify-between gap-3">
                               <div>
-                                <p className="text-xs font-semibold text-[#0C2340]">
+                                <p className="text-xs font-semibold text-[#0C2340] dark:text-slate-100">
                                   Completion overview
                                 </p>
-                                <p className="mt-1 text-[11px] text-slate-500">
+                                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                                   {completed} of {itemTotal} items completed
                                 </p>
                               </div>
@@ -364,7 +364,7 @@ export const ChecklistResults = ({
                               aria-valuemin={0}
                               aria-valuemax={itemTotal}
                               aria-valuenow={completed}
-                              className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200"
+                              className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
                             >
                               <motion.div
                                 initial={
@@ -384,7 +384,7 @@ export const ChecklistResults = ({
                             </div>
 
                             {(pending > 0 || notApplicable > 0) && (
-                              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-slate-500">
+                              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-slate-500 dark:text-slate-400">
                                 {pending > 0 && (
                                   <span>{pending} pending review</span>
                                 )}
@@ -418,24 +418,24 @@ export const ChecklistResults = ({
                                       : Math.min(itemIndex * 0.035, 0.2),
                                     ease,
                                   }}
-                                  className="rounded-2xl border border-slate-200/70 bg-white p-4 transition-colors hover:border-slate-300 sm:p-5"
+                                  className="rounded-2xl border border-slate-200 dark:border-slate-700/70 bg-white dark:bg-[#102137] p-4 transition-colors hover:border-slate-300 dark:border-slate-600 dark:border-slate-600 dark:hover:border-slate-600 sm:p-5"
                                 >
                                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                                     <div className="min-w-0">
                                       <div className="flex items-start gap-2.5">
-                                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                                           <span className="text-[10px] font-bold tabular-nums">
                                             {String(itemIndex + 1).padStart(2, "0")}
                                           </span>
                                         </span>
 
                                         <div className="min-w-0">
-                                          <h4 className="text-sm font-semibold leading-6 text-[#0C2340]">
+                                          <h4 className="text-sm font-semibold leading-6 text-[#0C2340] dark:text-slate-100">
                                             {item.title}
                                           </h4>
 
                                           {item.requirement && (
-                                            <p className="mt-1.5 text-xs leading-6 text-slate-500">
+                                            <p className="mt-1.5 text-xs leading-6 text-slate-500 dark:text-slate-400">
                                               {item.requirement}
                                             </p>
                                           )}
@@ -452,10 +452,10 @@ export const ChecklistResults = ({
                                   </div>
 
                                   {item.notes && (
-                                    <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-slate-50 px-3.5 py-3">
-                                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-                                      <p className="text-xs leading-6 text-slate-600">
-                                        <span className="font-semibold text-slate-700">
+                                    <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-slate-50 dark:bg-[#14283D] px-3.5 py-3">
+                                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500 dark:text-slate-400" />
+                                      <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">
+                                        <span className="font-semibold text-slate-700 dark:text-slate-200 dark:text-slate-200">
                                           Note:{" "}
                                         </span>
                                         {item.notes}
@@ -467,12 +467,12 @@ export const ChecklistResults = ({
                             })}
                           </div>
                         ) : (
-                          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-8 text-center">
-                            <FileCheck2 className="mx-auto h-6 w-6 text-slate-400" />
-                            <p className="mt-3 text-sm font-semibold text-[#0C2340]">
+                          <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-600 dark:border-slate-600 bg-slate-50 dark:bg-[#14283D]/70 dark:bg-[#0D2034] px-4 py-8 text-center">
+                            <FileCheck2 className="mx-auto h-6 w-6 text-slate-400 dark:text-slate-500 dark:text-slate-400" />
+                            <p className="mt-3 text-sm font-semibold text-[#0C2340] dark:text-slate-100">
                               No checklist item details
                             </p>
-                            <p className="mt-1 text-xs leading-5 text-slate-500">
+                            <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
                               This record does not contain any individual
                               checklist items.
                             </p>
@@ -481,22 +481,22 @@ export const ChecklistResults = ({
 
                         {/* Observations */}
                         {record.observations && (
-                          <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#00A3E0]/15 bg-[#F1F9FD] p-4 sm:p-5">
+                          <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#00A3E0]/15 bg-[#F1F9FD] dark:bg-[#102B43] p-4 dark:bg-[#102B43] sm:p-5">
                             <div
                               aria-hidden="true"
                               className="absolute -right-8 -top-12 h-32 w-32 rounded-full bg-[#41B6E6]/10 blur-2xl"
                             />
 
                             <div className="relative flex items-start gap-3">
-                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#007FAF] shadow-sm ring-1 ring-[#00A3E0]/10">
+                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#102137] text-[#007FAF] shadow-sm ring-1 ring-[#00A3E0]/10">
                                 <FileCheck2 className="h-4 w-4" />
                               </span>
 
                               <div className="min-w-0">
-                                <h3 className="text-sm font-bold text-[#0C2340]">
+                                <h3 className="text-sm font-bold text-[#0C2340] dark:text-slate-100">
                                   Approved observations or notes
                                 </h3>
-                                <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-slate-600">
+                                <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-slate-600 dark:text-slate-300">
                                   {record.observations}
                                 </p>
                               </div>
@@ -508,21 +508,21 @@ export const ChecklistResults = ({
                         {(record.submittedAt ||
                           record.reviewedAt ||
                           record.reviewedBy) && (
-                          <div className="mt-5 border-t border-slate-100 pt-4">
+                          <div className="mt-5 border-t border-slate-100 dark:border-slate-700 pt-4">
                             <div className="mb-3 flex items-center gap-2">
                               <ShieldCheck className="h-4 w-4 text-[#007FAF]" />
-                              <h3 className="text-xs font-bold text-[#0C2340]">
+                              <h3 className="text-xs font-bold text-[#0C2340] dark:text-slate-100">
                                 Record history
                               </h3>
                             </div>
 
                             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                               {record.submittedAt && (
-                                <div className="rounded-xl bg-slate-50 p-3">
-                                  <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                                <div className="rounded-xl bg-slate-50 dark:bg-[#14283D] p-3">
+                                  <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 dark:text-slate-400">
                                     Submitted
                                   </p>
-                                  <p className="mt-1.5 text-xs font-medium text-slate-700">
+                                  <p className="mt-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 dark:text-slate-200">
                                     {formatServiceDate(
                                       record.submittedAt.slice(0, 10),
                                     )}
@@ -531,11 +531,11 @@ export const ChecklistResults = ({
                               )}
 
                               {record.reviewedAt && (
-                                <div className="rounded-xl bg-slate-50 p-3">
-                                  <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                                <div className="rounded-xl bg-slate-50 dark:bg-[#14283D] p-3">
+                                  <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 dark:text-slate-400">
                                     Reviewed
                                   </p>
-                                  <p className="mt-1.5 text-xs font-medium text-slate-700">
+                                  <p className="mt-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 dark:text-slate-200">
                                     {formatServiceDate(
                                       record.reviewedAt.slice(0, 10),
                                     )}
@@ -544,11 +544,11 @@ export const ChecklistResults = ({
                               )}
 
                               {record.reviewedBy && (
-                                <div className="rounded-xl bg-slate-50 p-3">
-                                  <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                                <div className="rounded-xl bg-slate-50 dark:bg-[#14283D] p-3">
+                                  <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 dark:text-slate-400">
                                     Reviewed by
                                   </p>
-                                  <p className="mt-1.5 break-words text-xs font-medium text-slate-700">
+                                  <p className="mt-1.5 break-words text-xs font-medium text-slate-700 dark:text-slate-200 dark:text-slate-200">
                                     {record.reviewedBy}
                                   </p>
                                 </div>
@@ -557,11 +557,11 @@ export const ChecklistResults = ({
                           </div>
                         )}
 
-                        <div className="mt-5 flex justify-end border-t border-slate-100 pt-4">
+                        <div className="mt-5 flex justify-end border-t border-slate-100 dark:border-slate-700 pt-4">
                           <button
                             type="button"
                             onClick={() => toggleRecord(record.id)}
-                            className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-xs font-semibold text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#0C2340] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2"
+                            className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:bg-slate-800 hover:text-[#0C2340] dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1B2D]"
                           >
                             Close details
                             <ArrowUpRight className="h-3.5 w-3.5 rotate-45" />

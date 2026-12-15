@@ -1,15 +1,16 @@
+
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/utils/auth";
+import { getCurrentUserFromCookies } from "@/utils/auth-cookies";
+
 import { TopCards } from "../../components/dashboard/TopCards";
 import ProfileWelcome from "../../components/dashboard/ProfileWelcome";
-import { demoChecklistCompliance, demoOperators, demoOperatorPerformance } from "@/lib/data/demo-camera-report";
 import CameraOperations from "@/app/components/dashboard/analyticss/CameraOperations";
 import OperatorPerformance from "@/app/components/dashboard/analyticss/OperatorPerformance";
 import ChecklistCompliance from "@/app/components/dashboard/analyticss/ChecklistCompliance";
 
+const Dashboard = async () => {
+  const user = await getCurrentUserFromCookies();
 
-const Dashboard = async (request: Request) => {
-  const user = await getCurrentUser(request);
   if (!user) {
     redirect("/login?callbackUrl=/portal");
   }

@@ -66,10 +66,10 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="relative z-10 w-full border-t border-slate-200/70 bg-white/70">
+    <footer className="relative z-10 w-full border-t border-slate-200/70 bg-white/70 transition-colors duration-300 dark:border-slate-700/70 dark:bg-[#081525]/80">
       <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-7 lg:px-10">
         <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-between sm:gap-6">
-          <p className="order-2 text-center text-xs leading-6 text-slate-500 sm:order-1 sm:text-left sm:text-sm">
+          <p className="order-2 text-center text-xs leading-6 text-slate-500 dark:text-slate-400 sm:order-1 sm:text-left sm:text-sm">
             &copy; {year} Global Harvest Church.
             <span className="block sm:ml-1 sm:inline">
               All rights reserved.
@@ -88,7 +88,7 @@ export default function Footer() {
                     aria-label={item.name}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors duration-200 hover:bg-[#00A3E0]/10 hover:text-[#007FAF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors duration-200 hover:bg-[#00A3E0]/10 hover:text-[#007FAF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2 dark:text-slate-400 dark:hover:bg-[#00A3E0]/15 dark:hover:text-[#41B6E6] dark:focus-visible:ring-offset-[#081525]"
                   >
                     {item.icon}
                     <span className="sr-only">{item.name}</span>

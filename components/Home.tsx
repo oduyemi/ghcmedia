@@ -1,3 +1,4 @@
+
 "use client";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,48 +16,12 @@ interface HomeProps {
 }
 
 const DESKTOP_FRAMES = [
-  {
-    right: "0%",
-    top: "0%",
-    width: "90%",
-    rotate: -3,
-    zIndex: 1,
-  },
-  {
-    right: "15%",
-    top: "10%",
-    width: "90%",
-    rotate: 2,
-    zIndex: 2,
-  },
-  {
-    right: "30%",
-    top: "20%",
-    width: "90%",
-    rotate: -1,
-    zIndex: 3,
-  },
-  {
-    right: "5%",
-    top: "30%",
-    width: "85%",
-    rotate: 3,
-    zIndex: 4,
-  },
-  {
-    right: "25%",
-    top: "5%",
-    width: "85%",
-    rotate: -2,
-    zIndex: 5,
-  },
-  {
-    right: "40%",
-    top: "15%",
-    width: "85%",
-    rotate: 1,
-    zIndex: 6,
-  },
+  { right: "0%", top: "0%", width: "90%", rotate: -3, zIndex: 1 },
+  { right: "15%", top: "10%", width: "90%", rotate: 2, zIndex: 2 },
+  { right: "30%", top: "20%", width: "90%", rotate: -1, zIndex: 3 },
+  { right: "5%", top: "30%", width: "85%", rotate: 3, zIndex: 4 },
+  { right: "25%", top: "5%", width: "85%", rotate: -2, zIndex: 5 },
+  { right: "40%", top: "15%", width: "85%", rotate: 1, zIndex: 6 },
 ] as const;
 
 const MOBILE_FRAMES = [
@@ -73,7 +38,7 @@ function getCollection(
   return collections[((index % collections.length) + collections.length) % collections.length];
 }
 
-export const Home= ({ config }: HomeProps) => {
+export const Home = ({ config }: HomeProps) => {
   const collections = config.featuredCollections ?? [];
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -94,22 +59,21 @@ export const Home= ({ config }: HomeProps) => {
 
   const goToSlide = useCallback(
     (index: number) => {
-      if (index >= 0 && index < count) {
-        setActiveIndex(index);
-      }
+      if (index >= 0 && index < count) setActiveIndex(index);
     },
     [count],
   );
 
   useEffect(() => {
-    if (shouldReduceMotion || count < 2) return;
+    if (shouldReduceMotion || count < 2 || isPaused) return;
 
     const interval = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % count);
     }, 3000);
-  
+
     return () => window.clearInterval(interval);
-  }, [count, shouldReduceMotion]);
+  }, [count, shouldReduceMotion, isPaused]);
+
   if (!activeCollection || count === 0) return null;
 
   const transition = shouldReduceMotion
@@ -124,17 +88,19 @@ export const Home= ({ config }: HomeProps) => {
     getCollection(collections, activeIndex + index),
   );
 
-  const primaryLabel =
-    config.hero?.cta?.primary ?? "Login";
-  const secondaryLabel =
-    config.hero?.cta?.secondary ?? "Contact Media Leadership";
+  const primaryLabel = config.hero?.cta?.primary ?? "Login";
+  const secondaryLabel = config.hero?.cta?.secondary ?? "Contact Media Leadership";
+
+  const frameStyle =
+    "bg-gradient-to-br from-gray-50 to-white dark:from-slate-800 dark:to-slate-900";
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden">
-      {/* Original soft background */}
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300">
+
+      {/* Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-gradient-to-b from-white via-yellow-50 to-yellow-100 opacity-50"
+        className="pointer-events-none fixed inset-0 bg-gradient-to-b from-white via-yellow-50 to-yellow-100 opacity-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:opacity-100"
       />
 
       <main
@@ -143,18 +109,15 @@ export const Home= ({ config }: HomeProps) => {
         onMouseLeave={() => setIsPaused(false)}
         onFocusCapture={() => setIsPaused(true)}
         onBlurCapture={(event) => {
-          if (
-            !event.currentTarget.contains(
-              event.relatedTarget as Node | null,
-            )
-          ) {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
             setIsPaused(false);
           }
         }}
       >
         <div className="container mx-auto px-4">
           <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
-            {/* Mobile collage: original three stacked frames */}
+
+            {/* Mobile collage */}
             <div className="relative flex h-[45vh] min-h-[290px] items-center justify-center md:hidden">
               <div className="relative h-[35vh] max-h-[380px] min-h-[230px] w-full max-w-[400px]">
                 {mobileImages.map((collection, index) => {
@@ -164,11 +127,7 @@ export const Home= ({ config }: HomeProps) => {
                   return (
                     <motion.div
                       key={`mobile-${index}-${collection.id}`}
-                      initial={
-                        shouldReduceMotion
-                          ? false
-                          : { opacity: 0, scale: 0.97 }
-                      }
+                      initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
                       animate={{
                         opacity: 1,
                         scale: 1,
@@ -178,13 +137,9 @@ export const Home= ({ config }: HomeProps) => {
                         ...transition,
                         delay: shouldReduceMotion ? 0 : index * 0.06,
                       }}
-                      whileHover={
-                        shouldReduceMotion
-                          ? undefined
-                          : { scale: 1.02 }
-                      }
+                      whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                       style={{ zIndex: frame.zIndex }}
-                      className="absolute inset-0 aspect-[4/3] rounded-2xl bg-gradient-to-br from-gray-50 to-white p-3 shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-shadow duration-300"
+                      className={`absolute inset-0 aspect-[4/3] rounded-2xl ${frameStyle} p-3 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.45)] transition-shadow duration-300`}
                     >
                       <div className="relative h-full w-full overflow-hidden rounded-xl">
                         <Image
@@ -200,19 +155,10 @@ export const Home= ({ config }: HomeProps) => {
                   );
                 })}
 
-                {/* Small decorative accents */}
                 <motion.span
                   aria-hidden="true"
-                  animate={
-                    shouldReduceMotion
-                      ? undefined
-                      : { y: [0, -5, 0], rotate: [0, 6, 0] }
-                  }
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
+                  animate={shouldReduceMotion ? undefined : { y: [0, -5, 0], rotate: [0, 6, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                   className="absolute -left-1 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-xl bg-amber-300 text-lg shadow-sm"
                 >
                   ✳
@@ -220,24 +166,16 @@ export const Home= ({ config }: HomeProps) => {
 
                 <motion.span
                   aria-hidden="true"
-                  animate={
-                    shouldReduceMotion
-                      ? undefined
-                      : { y: [0, 5, 0], rotate: [0, -6, 0] }
-                  }
-                  transition={{
-                    duration: 5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute -right-1 bottom-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-sky-200 text-base shadow-sm"
+                  animate={shouldReduceMotion ? undefined : { y: [0, 5, 0], rotate: [0, -6, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute -right-1 bottom-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white dark:border-slate-800 bg-sky-200 text-base shadow-sm"
                 >
                   ✦
                 </motion.span>
               </div>
             </div>
 
-            {/* Desktop collage: original six overlapping frames */}
+            {/* Desktop collage */}
             <div className="relative hidden h-[600px] items-center md:flex">
               {desktopImages.map((collection, index) => {
                 if (!collection) return null;
@@ -246,11 +184,7 @@ export const Home= ({ config }: HomeProps) => {
                 return (
                   <motion.div
                     key={`desktop-${index}-${collection.id}`}
-                    initial={
-                      shouldReduceMotion
-                        ? false
-                        : { opacity: 0, scale: 0.97 }
-                    }
+                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
                     animate={{
                       opacity: 1,
                       scale: 1,
@@ -260,18 +194,14 @@ export const Home= ({ config }: HomeProps) => {
                       ...transition,
                       delay: shouldReduceMotion ? 0 : index * 0.055,
                     }}
-                    whileHover={
-                      shouldReduceMotion
-                        ? undefined
-                        : { scale: 1.02 }
-                    }
+                    whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                     style={{
                       right: frame.right,
                       top: frame.top,
                       width: frame.width,
                       zIndex: frame.zIndex,
                     }}
-                    className="absolute aspect-[4/3] rounded-2xl bg-gradient-to-br from-gray-50 to-white p-4 shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-shadow duration-300"
+                    className={`absolute aspect-[4/3] rounded-2xl ${frameStyle} p-4 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.45)] transition-shadow duration-300`}
                   >
                     <div className="relative h-full w-full overflow-hidden rounded-xl">
                       <Image
@@ -287,19 +217,10 @@ export const Home= ({ config }: HomeProps) => {
                 );
               })}
 
-              {/* Subtle decorative accents */}
               <motion.span
                 aria-hidden="true"
-                animate={
-                  shouldReduceMotion
-                    ? undefined
-                    : { y: [0, -5, 0], rotate: [0, 6, 0] }
-                }
-                transition={{
-                  duration: 4.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                animate={shouldReduceMotion ? undefined : { y: [0, -5, 0], rotate: [0, 6, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute left-[2%] top-[8%] z-[7] flex h-10 w-10 items-center justify-center rounded-xl bg-amber-300 text-lg shadow-sm"
               >
                 ✳
@@ -307,17 +228,9 @@ export const Home= ({ config }: HomeProps) => {
 
               <motion.span
                 aria-hidden="true"
-                animate={
-                  shouldReduceMotion
-                    ? undefined
-                    : { y: [0, 5, 0], rotate: [0, -6, 0] }
-                }
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="absolute bottom-[7%] right-[4%] z-[7] flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-sky-200 text-lg shadow-sm"
+                animate={shouldReduceMotion ? undefined : { y: [0, 5, 0], rotate: [0, -6, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute bottom-[7%] right-[4%] z-[7] flex h-10 w-10 items-center justify-center rounded-full border-2 border-white dark:border-slate-800 bg-sky-200 text-lg shadow-sm"
               >
                 ✦
               </motion.span>
@@ -325,20 +238,19 @@ export const Home= ({ config }: HomeProps) => {
 
             {/* Right introduction area */}
             <div className="relative z-20 mt-2 flex flex-col justify-center md:mt-0">
+
               <div className="mb-5 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3.5 py-2 text-xs font-semibold tracking-wide text-slate-700 shadow-sm sm:text-sm">
+                <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 px-3.5 py-2 text-xs font-semibold tracking-wide text-slate-700 dark:text-slate-300 shadow-sm">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
                   Media Team Assessment Portal
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="text-sm text-slate-400"
-                >
+
+                <span aria-hidden="true" className="text-sm text-slate-400 dark:text-slate-500">
                   ✦
                 </span>
               </div>
 
-              <h1 className="max-w-2xl text-[2.45rem] font-bold leading-[.98] tracking-[-0.035em] text-slate-950 sm:text-5xl xl:text-[3.7rem]">
+              <h1 className="max-w-2xl text-[2.45rem] font-bold leading-[.98] tracking-[-0.035em] text-slate-950 dark:text-white sm:text-5xl xl:text-[3.7rem]">
                 Excellence in Every Frame.
                 <span className="relative mt-1 block w-fit">
                   <span className="relative z-10">
@@ -351,41 +263,31 @@ export const Home= ({ config }: HomeProps) => {
                 </span>
               </h1>
 
-              
-
               {/* Active collection information */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`details-${activeCollection.id}`}
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : { opacity: 0, y: 10 }
-                  }
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    shouldReduceMotion
-                      ? { opacity: 1 }
-                      : { opacity: 0, y: -6 }
-                  }
+                  exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.3 }}
                   className="mt-7 border-l-2 border-amber-300 pl-4 sm:mt-8 sm:pl-5"
                 >
                   <div className="mb-2 flex items-center gap-2">
-                    <span className="h-px w-8 bg-slate-200" />
+                    <span className="h-px w-8 bg-slate-200 dark:bg-slate-700" />
                   </div>
 
-                  <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                  <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
                     {activeCollection.title}
                   </h2>
 
-                  <p className="mt-2 max-w-lg text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+                  <p className="mt-2 max-w-lg text-sm leading-6 text-slate-600 dark:text-slate-400 sm:text-base sm:leading-7">
                     {activeCollection.description}
                   </p>
 
                   <Link
                     href={activeCollection.link}
-                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-slate-800 transition-colors hover:text-amber-700"
+                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-200 transition-colors hover:text-amber-700 dark:hover:text-amber-400"
                   >
                     Explore
                     <ArrowUpRight className="h-4 w-4" />
@@ -394,48 +296,46 @@ export const Home= ({ config }: HomeProps) => {
               </AnimatePresence>
 
               {/* Main CTAs */}
-            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
-            <Link
-                href="/login"
-                className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-[#0C2340] bg-[#0C2340] px-7 py-3 text-sm font-semibold text-white shadow-md shadow-[#0C2340]/15 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-cyan hover:bg-brand-cyan hover:shadow-lg hover:shadow-brand-cyan/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 sm:w-auto sm:min-w-[150px] sm:px-7"
-            >
-                {primaryLabel}
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
+              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
+                <Link
+                  href="/login"
+                  className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-[#0C2340] bg-[#0C2340] px-7 py-3 text-sm font-semibold text-white shadow-md shadow-[#0C2340]/15 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-cyan hover:bg-brand-cyan hover:shadow-lg hover:shadow-brand-cyan/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 sm:w-auto sm:min-w-[150px] sm:px-7"
+                >
+                  {primaryLabel}
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
 
-            <ContactMediaDialog
-                onSubmit={async (data) => {
+                <ContactMediaDialog
+                  onSubmit={async (data) => {
                     const response = await fetch("/api/contact", {
-                    method: "POST",
-                    headers: {
+                      method: "POST",
+                      headers: {
                         "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(data),
+                      },
+                      body: JSON.stringify(data),
                     });
 
                     if (!response.ok) {
-                    throw new Error("Unable to send your message.");
+                      throw new Error("Unable to send your message.");
                     }
-                }}
+                  }}
                 />
-            </div>
+              </div>
 
               {/* Supporting note */}
-              <div className="mt-6 flex items-center gap-3 text-xs text-slate-500 sm:text-sm">
-                <span
-                  aria-hidden="true"
-                  className="flex -space-x-2"
-                >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-amber-200 text-[10px] font-bold text-slate-800">
+              <div className="mt-6 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+                <span aria-hidden="true" className="flex -space-x-2">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white dark:border-slate-950 bg-amber-200 text-[10px] font-bold text-slate-800">
                     M
                   </span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-sky-200 text-[10px] font-bold text-slate-800">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white dark:border-slate-950 bg-sky-200 text-[10px] font-bold text-slate-800">
                     C
                   </span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-emerald-200 text-[10px] font-bold text-slate-800">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white dark:border-slate-950 bg-emerald-200 text-[10px] font-bold text-slate-800">
                     T
                   </span>
                 </span>
+
                 <span>One team. Every detail. A better service.</span>
               </div>
             </div>
@@ -443,10 +343,10 @@ export const Home= ({ config }: HomeProps) => {
         </div>
       </main>
 
-      {/* Keep your existing footer */}
+      {/* Footer */}
       <div className="relative z-10">
-        {/* Import and render your existing Footer here if it is part of this file. */}
+        {/* Existing footer */}
       </div>
     </div>
   );
-}
+};

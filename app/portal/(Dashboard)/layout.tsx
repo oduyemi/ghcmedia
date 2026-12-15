@@ -37,8 +37,9 @@ export default function Layout({
           <footer className="mt-auto border-t border-border/60 px-4 py-4 sm:px-6 lg:px-8">
             <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center justify-between gap-2 text-center text-xs text-muted-foreground sm:flex-row sm:text-left">
               <p>
-                © {new Date().getFullYear()} Global Harvest Church Maryland.
+                © 2026 Global Harvest Church Maryland.
               </p>
+
               <p>Media Team Portal</p>
             </div>
           </footer>

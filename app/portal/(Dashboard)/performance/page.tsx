@@ -1,13 +1,19 @@
 import PerformanceWorkspace from "@/components/performance/PerformanceWorkspace";
-import { getCurrentUser, requireRole } from "@/utils/auth";
+import { requireRole } from "@/utils/auth";
+import { getCurrentUserFromCookies } from "@/utils/auth-cookies";
 import { redirect } from "next/navigation";
 
 
-export default async function PerformancePage(request: Request) {
-  const user = await getCurrentUser(request);
-  if (!user) redirect("/login");
+export default async function PerformancePage() {
+  const user = await getCurrentUserFromCookies();
+  if (!user) {
+    redirect("/login?callbackUrl=/portal/performance");
+  }
+
   const forbidden = requireRole(user, ["admin", "member"]);
-  if (forbidden) redirect("/portal");
+  if (forbidden) {
+    redirect("/portal");
+  }
 
   return (
     <PerformanceWorkspace

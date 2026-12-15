@@ -15,7 +15,13 @@ import {
   SlidersHorizontal,
   MessageSquareText,
 } from "lucide-react";
-import { reportTypeLabels, serviceDefinitions, type ReportingPeriod, type ServiceReport, type ServiceType } from "@/data/ratings";
+import {
+  reportTypeLabels,
+  serviceDefinitions,
+  type ReportingPeriod,
+  type ServiceReport,
+  type ServiceType,
+} from "@/data/ratings";
 import { SectionHeading } from "@/components/assessment/ratings/shared/Heading";
 import {
   ReportFilters,
@@ -117,12 +123,14 @@ function matchesPeriod(
 
   const reportKey = getLagosDateKey(date);
   if (reportKey > todayKey) return false;
+
   if (period === "this-week") {
     const [year, month, day] = todayKey.split("-").map(Number);
     const today = new Date(Date.UTC(year, month - 1, day));
     const dayOfWeek = today.getUTCDay();
     const daysSinceMonday = (dayOfWeek + 6) % 7;
     const weekStart = shiftDateKey(todayKey, -daysSinceMonday);
+
     return reportKey >= weekStart && reportKey <= todayKey;
   }
 
@@ -186,22 +194,26 @@ function ReportSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="min-w-0 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white"
+      className="min-w-0 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white dark:border-white/10 dark:bg-[#101F40]"
     >
-      <div className="h-1.5 animate-pulse bg-slate-200" />
+      <div className="h-1.5 animate-pulse bg-slate-200 dark:bg-slate-700" />
+
       <div className="p-4 sm:p-6">
         <div className="flex items-center justify-between gap-3">
-          <div className="h-7 w-28 animate-pulse rounded-full bg-slate-100" />
-          <div className="h-6 w-20 animate-pulse rounded-full bg-slate-100" />
+          <div className="h-7 w-28 animate-pulse rounded-full bg-slate-100 dark:bg-slate-800" />
+          <div className="h-6 w-20 animate-pulse rounded-full bg-slate-100 dark:bg-slate-800" />
         </div>
-        <div className="mt-6 h-6 w-4/5 animate-pulse rounded-lg bg-slate-200" />
-        <div className="mt-3 h-4 w-2/3 animate-pulse rounded bg-slate-100" />
-        <div className="mt-6 h-20 animate-pulse rounded-2xl bg-slate-100" />
+
+        <div className="mt-6 h-6 w-4/5 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-700" />
+        <div className="mt-3 h-4 w-2/3 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
+        <div className="mt-6 h-20 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />
+
         <div className="mt-5 grid grid-cols-2 gap-3">
-          <div className="h-20 animate-pulse rounded-xl bg-slate-100" />
-          <div className="h-20 animate-pulse rounded-xl bg-slate-100" />
+          <div className="h-20 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />
+          <div className="h-20 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />
         </div>
-        <div className="mt-6 h-11 animate-pulse rounded-xl bg-slate-100" />
+
+        <div className="mt-6 h-11 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />
       </div>
     </div>
   );
@@ -230,7 +242,6 @@ export const ReportHistory = ({
     [initialFilters],
   );
 
-  
   const [activeFilters, setActiveFilters] =
     useState<ReportFilterValues>(defaultFilters);
 
@@ -242,6 +253,7 @@ export const ReportHistory = ({
 
   const filtersActive = hasActiveFilters(activeFilters);
   const search = activeFilters.search.trim().toLowerCase();
+
   const resetFilters = () => {
     setActiveFilters(initialFilterValues);
   };
@@ -282,9 +294,7 @@ export const ReportHistory = ({
           return false;
         }
 
-        if (
-          !matchesPeriod(report, activeFilters.period, todayKey)
-        ) {
+        if (!matchesPeriod(report, activeFilters.period, todayKey)) {
           return false;
         }
 
@@ -324,7 +334,6 @@ export const ReportHistory = ({
     search,
   ]);
 
-
   return (
     <section
       id="report-history"
@@ -335,6 +344,7 @@ export const ReportHistory = ({
         aria-hidden="true"
         className="pointer-events-none absolute -right-28 top-20 -z-10 h-80 w-80 rounded-full bg-[#41B6E6]/[0.07] blur-3xl"
       />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-28 bottom-12 -z-10 h-72 w-72 rounded-full bg-[#FFC72C]/[0.055] blur-3xl"
@@ -421,14 +431,15 @@ export const ReportHistory = ({
         <div className="mt-9">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF7FC] text-[#0087BD]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF7FC] text-[#0087BD] dark:bg-[#123653] dark:text-[#66C9F0]">
                 <SlidersHorizontal size={17} aria-hidden="true" />
               </span>
+
               <div>
-                <h3 className="text-sm font-bold text-[#0C2340]">
+                <h3 className="text-sm font-bold text-[#0C2340] dark:text-slate-100">
                   Find a report
                 </h3>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   Refine the archive to find what you need.
                 </p>
               </div>
@@ -438,7 +449,7 @@ export const ReportHistory = ({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[#087FAD] transition hover:bg-[#EAF7FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[#087FAD] transition hover:bg-[#EAF7FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2 dark:text-[#66C9F0] dark:hover:bg-[#123653] dark:focus-visible:ring-offset-[#071744]"
               >
                 Reset filters
                 <ArrowRight size={14} aria-hidden="true" />
@@ -446,7 +457,7 @@ export const ReportHistory = ({
             )}
           </div>
 
-          <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm shadow-[#0C2340]/[0.025] sm:p-5">
+          <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm shadow-[#0C2340]/[0.025] dark:border-white/10 dark:bg-[#101F40] dark:shadow-black/10 sm:p-5">
             <ReportFilters
               value={activeFilters}
               onChange={setActiveFilters}
@@ -461,16 +472,16 @@ export const ReportHistory = ({
       {/* Results heading */}
       <div className="mb-5 mt-10 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0087BD]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0087BD] dark:text-[#66C9F0]">
             Archive collection
           </p>
-          <h3 className="mt-2 text-xl font-bold tracking-tight text-[#0C2340] sm:text-2xl">
+          <h3 className="mt-2 text-xl font-bold tracking-tight text-[#0C2340] dark:text-white sm:text-2xl">
             {filtersActive ? "Search results" : "Recent reports"}
           </h3>
         </div>
 
         {!loading && (
-          <span className="rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600">
+          <span className="rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 dark:border-white/10 dark:bg-[#101F40] dark:text-slate-300">
             {visibleReports.length}{" "}
             {visibleReports.length === 1 ? "report" : "reports"}
           </span>
@@ -494,13 +505,14 @@ export const ReportHistory = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: reduceMotion ? 0 : 0.35 }}
-          className="relative overflow-hidden rounded-[1.75rem] border border-dashed border-[#C8DCE8] bg-white px-6 py-14 text-center sm:px-10 sm:py-16"
+          className="relative overflow-hidden rounded-[1.75rem] border border-dashed border-[#C8DCE8] bg-white px-6 py-14 text-center dark:border-white/15 dark:bg-[#101F40] sm:px-10 sm:py-16"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-[#00A3E0]/10"
           />
-          <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E5F7FC] to-[#F3F8FF] text-[#0087BD] ring-1 ring-[#D8EEF7]">
+
+          <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E5F7FC] to-[#F3F8FF] text-[#0087BD] ring-1 ring-[#D8EEF7] dark:from-[#123653] dark:to-[#17294D] dark:text-[#66C9F0] dark:ring-white/10">
             {filtersActive ? (
               <SearchX size={28} strokeWidth={1.7} aria-hidden="true" />
             ) : (
@@ -508,11 +520,11 @@ export const ReportHistory = ({
             )}
           </span>
 
-          <p className="relative mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#0087BD]">
+          <p className="relative mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#0087BD] dark:text-[#66C9F0]">
             {filtersActive ? "Try another search" : "The archive"}
           </p>
 
-          <h3 className="relative mt-3 text-xl font-bold tracking-tight text-[#0C2340] sm:text-2xl">
+          <h3 className="relative mt-3 text-xl font-bold tracking-tight text-[#0C2340] dark:text-white sm:text-2xl">
             {reports.length === 0
               ? "Your report archive starts here"
               : filtersActive
@@ -520,7 +532,7 @@ export const ReportHistory = ({
                 : "No reports available to display"}
           </h3>
 
-          <p className="relative mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-500">
+          <p className="relative mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-500 dark:text-slate-400">
             {reports.length === 0
               ? "There are no report records available yet. Published reports will appear here once they have been reviewed and approved."
               : filtersActive
@@ -532,7 +544,7 @@ export const ReportHistory = ({
             <button
               type="button"
               onClick={resetFilters}
-              className="relative mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0C2340] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#16395F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2"
+              className="relative mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0C2340] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#16395F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#101F40]"
             >
               Clear filters
               <ArrowRight size={16} aria-hidden="true" />
@@ -560,14 +572,14 @@ export const ReportHistory = ({
                   duration: reduceMotion ? 0 : 0.35,
                   delay: reduceMotion ? 0 : Math.min(index * 0.045, 0.2),
                 }}
-                className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.35rem] border border-slate-200/80 bg-white shadow-[0_4px_24px_rgba(12,35,64,0.035)] transition duration-300 motion-safe:hover:-translate-y-1 hover:border-[#00A3E0]/40 hover:shadow-[0_18px_45px_rgba(12,35,64,0.085)] sm:rounded-[1.5rem]"
+                className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.35rem] border border-slate-200/80 bg-white shadow-[0_4px_24px_rgba(12,35,64,0.035)] transition duration-300 motion-safe:hover:-translate-y-1 hover:border-[#00A3E0]/40 hover:shadow-[0_18px_45px_rgba(12,35,64,0.085)] dark:border-white/10 dark:bg-[#101F40] dark:shadow-black/10 dark:hover:border-[#00A3E0]/40 dark:hover:shadow-[0_18px_45px_rgba(0,0,0,0.2)] sm:rounded-[1.5rem]"
               >
                 <div className="h-1.5 bg-gradient-to-r from-[#0C2340] via-[#00A3E0] to-[#41B6E6]" />
 
                 <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
                   {/* Report identity */}
                   <div className="flex min-w-0 flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-                    <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#D8EDF6] bg-[#EFF9FD] px-3 py-1.5 text-xs font-semibold text-[#087FAD]">
+                    <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#D8EDF6] bg-[#EFF9FD] px-3 py-1.5 text-xs font-semibold text-[#087FAD] dark:border-[#1D5473] dark:bg-[#123653] dark:text-[#8CDEFA]">
                       <FileBarChart2
                         size={14}
                         className="shrink-0"
@@ -581,28 +593,30 @@ export const ReportHistory = ({
                     <StatusBadge status={report.status} />
                   </div>
 
-                  <h4 className="mt-4 break-words text-lg font-bold leading-snug tracking-tight text-[#0C2340] transition-colors group-hover:text-[#087FAD] sm:mt-5 sm:text-xl">
+                  <h4 className="mt-4 break-words text-lg font-bold leading-snug tracking-tight text-[#0C2340] transition-colors group-hover:text-[#087FAD] dark:text-white dark:group-hover:text-[#66C9F0] sm:mt-5 sm:text-xl">
                     {report.title}
                   </h4>
 
-                  <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 text-xs leading-5 text-slate-500 sm:gap-x-4">
+                  <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 text-xs leading-5 text-slate-500 dark:text-slate-400 sm:gap-x-4">
                     <span className="inline-flex items-center gap-1.5">
                       <CalendarDays
                         size={14}
-                        className="shrink-0 text-[#0087BD]"
+                        className="shrink-0 text-[#0087BD] dark:text-[#66C9F0]"
                         aria-hidden="true"
                       />
                       {formatDate(report.date)}
                     </span>
-                    <span className="min-w-0 break-words">{getServiceName(report.serviceType)}</span>
+                    <span className="min-w-0 break-words">
+                      {getServiceName(report.serviceType)}
+                    </span>
                   </div>
 
                   {/* Approved summary */}
-                  <div className="mt-5 min-w-0 rounded-2xl border border-slate-100 bg-[#F8FAFC] p-3.5 sm:p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">
+                  <div className="mt-5 min-w-0 rounded-2xl border border-slate-100 bg-[#F8FAFC] p-3.5 dark:border-white/10 dark:bg-[#0B1935] sm:p-4">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500">
                       Report overview
                     </p>
-                    <p className="mt-2 break-words text-sm leading-6 text-slate-600 sm:leading-7">
+                    <p className="mt-2 break-words text-sm leading-6 text-slate-600 dark:text-slate-300 sm:leading-7">
                       {publicSummary ||
                         (isPublished
                           ? "No approved public summary is available for this report."
@@ -612,36 +626,36 @@ export const ReportHistory = ({
 
                   {/* Metrics */}
                   <div className="mt-4 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2">
-                    <div className="relative min-w-0 overflow-hidden rounded-2xl border border-[#DCECF4] bg-gradient-to-br from-[#F0F9FD] to-white p-3.5 sm:p-4">
+                    <div className="relative min-w-0 overflow-hidden rounded-2xl border border-[#DCECF4] bg-gradient-to-br from-[#F0F9FD] to-white p-3.5 dark:border-[#1D5473] dark:from-[#123653] dark:to-[#102746] sm:p-4">
                       <div
                         aria-hidden="true"
-                        className="absolute -right-5 -top-5 h-16 w-16 rounded-full bg-[#00A3E0]/[0.06]"
+                        className="absolute -right-5 -top-5 h-16 w-16 rounded-full bg-[#00A3E0]/[0.06] dark:bg-[#00A3E0]/[0.12]"
                       />
-                      <p className="relative text-[10px] font-bold uppercase leading-4 tracking-[0.08em] text-slate-500 sm:tracking-[0.1em]">
+                      <p className="relative text-[10px] font-bold uppercase leading-4 tracking-[0.08em] text-slate-500 dark:text-slate-400 sm:tracking-[0.1em]">
                         Approved average
                       </p>
-                      <p className="relative mt-3 text-2xl font-bold tracking-tight text-[#0C2340]">
+                      <p className="relative mt-3 text-2xl font-bold tracking-tight text-[#0C2340] dark:text-white">
                         {score ?? "—"}
                       </p>
-                      <p className="relative mt-1 text-[10px] text-slate-500">
+                      <p className="relative mt-1 text-[10px] text-slate-500 dark:text-slate-400">
                         {score !== null
                           ? "Approved rating"
                           : "No verified score"}
                       </p>
                     </div>
 
-                    <div className="relative min-w-0 overflow-hidden rounded-2xl border border-[#E8EAF4] bg-gradient-to-br from-[#F5F6FF] to-white p-3.5 sm:p-4">
+                    <div className="relative min-w-0 overflow-hidden rounded-2xl border border-[#E8EAF4] bg-gradient-to-br from-[#F5F6FF] to-white p-3.5 dark:border-[#343B70] dark:from-[#202650] dark:to-[#151F43] sm:p-4">
                       <div
                         aria-hidden="true"
-                        className="absolute -right-5 -top-5 h-16 w-16 rounded-full bg-[#4B42F2]/[0.05]"
+                        className="absolute -right-5 -top-5 h-16 w-16 rounded-full bg-[#4B42F2]/[0.05] dark:bg-[#7770FF]/[0.12]"
                       />
-                      <p className="relative text-[10px] font-bold uppercase leading-4 tracking-[0.08em] text-slate-500 sm:tracking-[0.1em]">
+                      <p className="relative text-[10px] font-bold uppercase leading-4 tracking-[0.08em] text-slate-500 dark:text-slate-400 sm:tracking-[0.1em]">
                         Checklist completion
                       </p>
-                      <p className="relative mt-3 text-2xl font-bold tracking-tight text-[#0C2340]">
+                      <p className="relative mt-3 text-2xl font-bold tracking-tight text-[#0C2340] dark:text-white">
                         {completion ?? "—"}
                       </p>
-                      <p className="relative mt-1 text-[10px] text-slate-500">
+                      <p className="relative mt-1 text-[10px] text-slate-500 dark:text-slate-400">
                         {completion !== null
                           ? "Recorded completion"
                           : "No verified figure"}
@@ -653,10 +667,10 @@ export const ReportHistory = ({
                   {(report.highlights?.length ?? 0) > 0 && (
                     <div className="mt-5">
                       <div className="flex items-center justify-between gap-3">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">
                           Report highlights
                         </p>
-                        <span className="text-[10px] font-medium text-slate-400">
+                        <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500">
                           {Math.min(report.highlights.length, 3)} of{" "}
                           {report.highlights.length}
                         </span>
@@ -666,12 +680,14 @@ export const ReportHistory = ({
                         {report.highlights.slice(0, 3).map((highlight) => (
                           <li
                             key={highlight.id}
-                            className="flex items-start gap-3 text-sm leading-6 text-slate-600"
+                            className="flex items-start gap-3 text-sm leading-6 text-slate-600 dark:text-slate-300"
                           >
-                            <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EAF7FC] text-[#0087BD]">
+                            <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EAF7FC] text-[#0087BD] dark:bg-[#123653] dark:text-[#66C9F0]">
                               <CheckCircle2 size={12} aria-hidden="true" />
                             </span>
-                            <span className="min-w-0 break-words">{highlight.title}</span>
+                            <span className="min-w-0 break-words">
+                              {highlight.title}
+                            </span>
                           </li>
                         ))}
                       </ul>
@@ -680,31 +696,31 @@ export const ReportHistory = ({
 
                   {/* Visibility and actions */}
                   <div className="mt-auto pt-6">
-                    <div className="flex min-w-0 items-center gap-2 border-t border-slate-100 pt-4">
+                    <div className="flex min-w-0 items-center gap-2 border-t border-slate-100 pt-4 dark:border-white/10">
                       {report.visibility === "public" ? (
                         <>
-                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF8F0] text-[#07864B]">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF8F0] text-[#07864B] dark:bg-[#103D35] dark:text-[#5FE0A5]">
                             <CheckCircle2 size={14} aria-hidden="true" />
                           </span>
                           <div className="min-w-0">
-                            <p className="text-xs font-semibold text-[#253D56]">
+                            <p className="text-xs font-semibold text-[#253D56] dark:text-slate-200">
                               Public report
                             </p>
-                            <p className="mt-0.5 text-[10px] text-slate-400">
+                            <p className="mt-0.5 text-[10px] text-slate-400 dark:text-slate-500">
                               Approved for public viewing
                             </p>
                           </div>
                         </>
                       ) : (
                         <>
-                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                             <LockKeyhole size={14} aria-hidden="true" />
                           </span>
                           <div className="min-w-0">
-                            <p className="text-xs font-semibold text-[#253D56]">
+                            <p className="text-xs font-semibold text-[#253D56] dark:text-slate-200">
                               Restricted report
                             </p>
-                            <p className="mt-0.5 text-[10px] text-slate-400">
+                            <p className="mt-0.5 text-[10px] text-slate-400 dark:text-slate-500">
                               Access may be limited
                             </p>
                           </div>
@@ -716,7 +732,7 @@ export const ReportHistory = ({
                       <button
                         type="button"
                         onClick={() => onViewReport(report)}
-                        className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0C2340] px-4 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-[#16395F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2"
+                        className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0C2340] px-4 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-[#16395F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#101F40]"
                       >
                         View full report
                         <ArrowUpRight
@@ -726,7 +742,7 @@ export const ReportHistory = ({
                         />
                       </button>
                     ) : (
-                      <div className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-50 px-3 py-3 text-center text-sm text-slate-400 sm:px-4">
+                      <div className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-50 px-3 py-3 text-center text-sm text-slate-400 dark:bg-[#0B1935] dark:text-slate-500 sm:px-4">
                         <FileSearch size={16} aria-hidden="true" />
                         Report details unavailable
                       </div>
@@ -740,7 +756,7 @@ export const ReportHistory = ({
                         <button
                           type="button"
                           onClick={() => onLeaveFeedback(report)}
-                          className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#CFE8F3] bg-[#F0F9FD] px-4 py-3 text-sm font-semibold text-[#087FAD] transition hover:border-[#00A3E0]/50 hover:bg-[#E5F5FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2"
+                          className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#CFE8F3] bg-[#F0F9FD] px-4 py-3 text-sm font-semibold text-[#087FAD] transition hover:border-[#00A3E0]/50 hover:bg-[#E5F5FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2 dark:border-[#1D5473] dark:bg-[#123653] dark:text-[#8CDEFA] dark:hover:border-[#00A3E0]/60 dark:hover:bg-[#174565] dark:focus-visible:ring-offset-[#101F40]"
                         >
                           <MessageSquareText size={17} aria-hidden="true" />
                           Leave feedback
@@ -755,16 +771,17 @@ export const ReportHistory = ({
       )}
 
       {!loading && visibleReports.length > 0 && (
-        <div className="mt-8 flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mt-8 flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white px-4 py-4 dark:border-white/10 dark:bg-[#101F40] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0F9FD] text-[#0087BD]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0F9FD] text-[#0087BD] dark:bg-[#123653] dark:text-[#66C9F0]">
               <Search size={17} aria-hidden="true" />
             </span>
+
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#0C2340]">
+              <p className="text-sm font-semibold text-[#0C2340] dark:text-white">
                 Looking for another report?
               </p>
-              <p className="mt-1 text-xs leading-5 text-slate-500">
+              <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
                 Use the archive filters to narrow results by service, report
                 type, status, or reporting period.
               </p>
@@ -775,7 +792,7 @@ export const ReportHistory = ({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-[#0C2340] transition hover:border-[#00A3E0]/40 hover:bg-[#F0F9FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2"
+              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-[#0C2340] transition hover:border-[#00A3E0]/40 hover:bg-[#F0F9FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2 dark:border-white/10 dark:text-slate-200 dark:hover:border-[#00A3E0]/40 dark:hover:bg-[#123653] dark:focus-visible:ring-offset-[#101F40]"
             >
               Reset search
               <ArrowRight size={14} aria-hidden="true" />

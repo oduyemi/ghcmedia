@@ -11,11 +11,13 @@ import { ChecklistCTA } from "./CTA";
 import { getEffectiveServiceType, initialChecklistRecords } from "@/data/checklist";
 import type { ChecklistRecord, ReportingPeriod, ServiceFilter } from "@/types/checklist";
 
-
-type ChecklistExplorerProps = {records?: ChecklistRecord[]};
+type ChecklistExplorerProps = {
+  records?: ChecklistRecord[];
+};
 
 function getCurrentWeekValue() {
   const today = new Date();
+
   const date = new Date(
     Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()),
   );
@@ -24,6 +26,7 @@ function getCurrentWeekValue() {
   date.setUTCDate(date.getUTCDate() + 4 - day);
 
   const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+
   const week = Math.ceil(
     ((date.getTime() - yearStart.getTime()) / 86400000 + 1) / 7,
   );
@@ -80,6 +83,7 @@ function getMonthRange(monthValue: string) {
   if (month < 1 || month > 12) return null;
 
   const start = `${match[1]}-${match[2]}-01`;
+
   const lastDay = new Date(Date.UTC(year, month, 0))
     .toISOString()
     .slice(0, 10);
@@ -92,38 +96,44 @@ export const ChecklistExplorer = ({
 }: ChecklistExplorerProps) => {
   const shouldReduceMotion = useReducedMotion();
 
-    const [period, setPeriod] = useState<ReportingPeriod>("weekly");
-    const [service, setService] = useState<ServiceFilter>("ALL");
-    const [selectedWeek, setSelectedWeek] = useState("");
-    const [selectedMonth, setSelectedMonth] = useState("");
-    const [datesInitialized, setDatesInitialized] = useState(false);
-    const [startDate, setStartDate] = useState("");
-    const [endDate, setEndDate] = useState("");
+  const [period, setPeriod] = useState<ReportingPeriod>("weekly");
+  const [service, setService] = useState<ServiceFilter>("ALL");
+  const [selectedWeek, setSelectedWeek] = useState("");
+  const [selectedMonth, setSelectedMonth] = useState("");
+  const [datesInitialized, setDatesInitialized] = useState(false);
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
-    const resetFilters = useCallback(() => {
-        setPeriod("weekly");
-        setService("ALL");
-        setSelectedWeek(getCurrentWeekValue());
-        setSelectedMonth(getCurrentMonthValue());
-        setStartDate("");
-        setEndDate("");
-        setDatesInitialized(true);
-    }, []);
+  const resetFilters = useCallback(() => {
+    setPeriod("weekly");
+    setService("ALL");
+    setSelectedWeek(getCurrentWeekValue());
+    setSelectedMonth(getCurrentMonthValue());
+    setStartDate("");
+    setEndDate("");
+    setDatesInitialized(true);
+  }, []);
 
   const filteredRecords = useMemo(() => {
     let start = "";
     let end = "";
+
     if (!datesInitialized) return [];
+
     if (period === "weekly") {
-        const range = getWeekRange(selectedWeek);
-        if (!range) return [];
-        start = range.start;
-        end = range.end;
+      const range = getWeekRange(selectedWeek);
+
+      if (!range) return [];
+
+      start = range.start;
+      end = range.end;
     }
 
     if (period === "monthly") {
       const range = getMonthRange(selectedMonth);
+
       if (!range) return [];
+
       start = range.start;
       end = range.end;
     }
@@ -159,6 +169,7 @@ export const ChecklistExplorer = ({
     selectedMonth,
     startDate,
     endDate,
+    datesInitialized,
   ]);
 
   const hasInvalidRange =
@@ -172,7 +183,9 @@ export const ChecklistExplorer = ({
 
   const filterDescription = useMemo(() => {
     const serviceLabel =
-      service === "ALL" ? "all services" : service.replace(/_/g, " ").toLowerCase();
+      service === "ALL"
+        ? "all services"
+        : service.replace(/_/g, " ").toLowerCase();
 
     if (period === "weekly") {
       return `Weekly report · ${selectedWeek || "Select a week"} · ${serviceLabel}`;
@@ -196,187 +209,195 @@ export const ChecklistExplorer = ({
   }, [period, startDate, endDate]);
 
   return (
-        <div className="space-y-8 sm:space-y-10">
-        <section
-            id="reporting"
-            aria-label="Report filters"
-            className="scroll-mt-8"
-        >
-            <ReportingControls
-            period={period}
-            onPeriodChange={setPeriod}
-            selectedWeek={selectedWeek}
-            onWeekChange={setSelectedWeek}
-            selectedMonth={selectedMonth}
-            onMonthChange={setSelectedMonth}
-            startDate={startDate}
-            onStartDateChange={setStartDate}
-            endDate={endDate}
-            onEndDateChange={setEndDate}
-            />
-        </section>
+    <div className="space-y-8 sm:space-y-10">
+      <section
+        id="reporting"
+        aria-label="Report filters"
+        className="scroll-mt-8"
+      >
+        <ReportingControls
+          period={period}
+          onPeriodChange={setPeriod}
+          selectedWeek={selectedWeek}
+          onWeekChange={setSelectedWeek}
+          selectedMonth={selectedMonth}
+          onMonthChange={setSelectedMonth}
+          startDate={startDate}
+          onStartDateChange={setStartDate}
+          endDate={endDate}
+          onEndDateChange={setEndDate}
+        />
+      </section>
 
-        {/* Service selection */}
-        <section aria-label="Filter by service">
-            <ServiceSelector value={service} onChange={setService} />
-        </section>
+      {/* Service selection */}
+      <section aria-label="Filter by service">
+        <ServiceSelector value={service} onChange={setService} />
+      </section>
 
-        {/* Summary */}
-        <section aria-label="Checklist summary">
-            <SummaryMetrics records={filteredRecords} />
-        </section>
+      {/* Summary */}
+      <section aria-label="Checklist summary">
+        <SummaryMetrics records={filteredRecords} />
+      </section>
 
-        {/* Results */}
-        <section
-            aria-label="Checklist report records"
-            aria-busy={false}
-            className="scroll-mt-8"
-        >
-            <div className="mb-5 flex items-start gap-3 rounded-2xl border border-[#00A3E0]/15 bg-gradient-to-r from-[#00A3E0]/[0.055] to-white p-4 sm:p-5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00A3E0]/10 bg-white text-[#007FAF] shadow-sm">
-                <Info className="h-4 w-4" />
+      {/* Results */}
+      <section
+        aria-label="Checklist report records"
+        aria-busy={false}
+        className="scroll-mt-8"
+      >
+        <div className="mb-5 flex items-start gap-3 rounded-2xl border border-[#00A3E0]/15 bg-gradient-to-r from-[#00A3E0]/[0.055] to-white p-4 transition-colors duration-300 dark:border-[#00A3E0]/20 dark:from-[#00A3E0]/[0.10] dark:to-[#102137] sm:p-5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00A3E0]/10 bg-white text-[#007FAF] shadow-sm dark:border-[#00A3E0]/20 dark:bg-[#18334D] dark:text-[#55C9F2]">
+            <Info className="h-4 w-4" />
+          </span>
+
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-[#0C2340] dark:text-[#F1F6FC]">
+              Understanding these reports
+            </p>
+            <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300 sm:text-sm">
+              Reports reflect available checklist records for the selected
+              period and service. A missing record does not automatically
+              mean a service requirement was not met.
+            </p>
+          </div>
+        </div>
+
+        {/* Current selection context */}
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h2 className="text-lg font-bold tracking-tight text-[#0C2340] dark:text-[#F1F6FC] sm:text-xl">
+              Checklist records
+            </h2>
+            <p className="mt-1 break-words text-xs leading-5 text-slate-500 dark:text-slate-400 sm:text-sm">
+              {filterDescription}
+            </p>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2 self-start sm:self-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:bg-[#14283E] dark:text-slate-300">
+              <CalendarDays className="h-3.5 w-3.5 text-[#007FAF] dark:text-[#55C9F2]" />
+              {filteredRecords.length}{" "}
+              {filteredRecords.length === 1 ? "record" : "records"}
             </span>
 
-            <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#0C2340]">
-                Understanding these reports
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-[#007FAF] transition hover:bg-[#00A3E0]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]/40 dark:text-[#55C9F2] dark:hover:bg-[#00A3E0]/15"
+                aria-label="Reset all reporting filters"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Reset
+              </button>
+            )}
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait" initial={false}>
+          {!datesInitialized ? (
+            <div
+              role="status"
+              className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center dark:border-slate-700 dark:bg-[#102137]"
+            >
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                Preparing your checklist report…
+              </p>
+            </div>
+          ) : hasInvalidRange ? (
+            <motion.div
+              key="invalid-range"
+              role="alert"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                shouldReduceMotion ? undefined : { opacity: 0, y: -5 }
+              }
+              transition={{ duration: 0.2 }}
+              className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
+            >
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+              <div>
+                <p className="font-semibold">Check your date range</p>
+                <p className="mt-1 leading-6 text-amber-800 dark:text-amber-200/80">
+                  The start date must be on or before the end date. Adjust
+                  your selection to review the matching checklist records.
                 </p>
-                <p className="mt-1 text-xs leading-6 text-slate-600 sm:text-sm">
-                Reports reflect available checklist records for the selected
-                period and service. A missing record does not automatically
-                mean a service requirement was not met.
+              </div>
+            </motion.div>
+          ) : hasIncompleteRange ? (
+            <motion.div
+              key="incomplete-range"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                shouldReduceMotion ? undefined : { opacity: 0, y: -5 }
+              }
+              transition={{ duration: 0.2 }}
+              className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-[#102137]"
+            >
+              <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-[#007FAF] dark:text-[#55C9F2]" />
+              <div>
+                <p className="text-sm font-semibold text-[#0C2340] dark:text-[#F1F6FC]">
+                  Choose your reporting dates
                 </p>
-            </div>
-            </div>
-
-            {/* Current selection context */}
-            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-                <h2 className="text-lg font-bold tracking-tight text-[#0C2340] sm:text-xl">
-                Checklist records
-                </h2>
-                <p className="mt-1 break-words text-xs leading-5 text-slate-500 sm:text-sm">
-                {filterDescription}
+                <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                  Select both a start date and an end date to display
+                  records for a custom reporting period.
                 </p>
-            </div>
+              </div>
+            </motion.div>
+          ) : filteredRecords.length > 0 ? (
+            <motion.div
+              key="results"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                shouldReduceMotion ? undefined : { opacity: 0, y: -5 }
+              }
+              transition={{ duration: 0.25, ease: "easeOut" }}
+            >
+              <ChecklistResults records={filteredRecords} />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="empty"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                shouldReduceMotion ? undefined : { opacity: 0, y: -5 }
+              }
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="space-y-4"
+            >
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <Filter className="h-4 w-4 text-[#007FAF] dark:text-[#55C9F2]" />
+                No records match the current selection.
+              </div>
 
-            <div className="flex shrink-0 items-center gap-2 self-start sm:self-center">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600">
-                <CalendarDays className="h-3.5 w-3.5 text-[#007FAF]" />
-                {filteredRecords.length}{" "}
-                {filteredRecords.length === 1 ? "record" : "records"}
-                </span>
+              <ChecklistEmptyState onReset={resetFilters} />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-                {hasActiveFilters && (
-                <button
-                    type="button"
-                    onClick={resetFilters}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-[#007FAF] transition hover:bg-[#00A3E0]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]/40"
-                    aria-label="Reset all reporting filters"
-                >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    Reset
-                </button>
-                )}
-            </div>
-            </div>
+        {filteredRecords.length > 0 && (
+          <p className="mt-4 flex items-center gap-2 text-xs leading-5 text-slate-400 dark:text-slate-500">
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#00A859]" />
+            Results reflect recorded checklist information for this selection.
+          </p>
+        )}
+      </section>
 
-            <AnimatePresence mode="wait" initial={false}>
-            {!datesInitialized ? (
-                <div
-                    role="status"
-                    className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center"
-                >
-                    <p className="text-sm text-slate-500">
-                    Preparing your checklist report…
-                    </p>
-                </div>
-                ) : hasInvalidRange ? (
-                    <motion.div
-                        key="invalid-range"
-                        role="alert"
-                        initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={shouldReduceMotion ? undefined : { opacity: 0, y: -5 }}
-                        transition={{ duration: 0.2 }}
-                        className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900"
-                        >
-                            <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-                            <div>
-                                <p className="font-semibold">Check your date range</p>
-                                <p className="mt-1 leading-6 text-amber-800">
-                                The start date must be on or before the end date. Adjust
-                                your selection to review the matching checklist records.
-                                </p>
-                            </div>
-                            </motion.div>
-                    ) : hasIncompleteRange ? (
-                        <motion.div
-                            key="incomplete-range"
-                            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -5 }}
-                            transition={{ duration: 0.2 }}
-                            className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-5"
-                            >
-                            <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-[#007FAF]" />
-                            <div>
-                                <p className="text-sm font-semibold text-[#0C2340]">
-                                Choose your reporting dates
-                                </p>
-                                <p className="mt-1 text-sm leading-6 text-slate-500">
-                                Select both a start date and an end date to display
-                                records for a custom reporting period.
-                                </p>
-                            </div>
-                        </motion.div>
-                    ) : filteredRecords.length > 0 ? (
-                        <motion.div
-                        key="results"
-                        initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={shouldReduceMotion ? undefined : { opacity: 0, y: -5 }}
-                        transition={{ duration: 0.25, ease: "easeOut" }}
-                        >
-                        <ChecklistResults records={filteredRecords} />
-                        </motion.div>
-                    ) : (
-                        <motion.div
-                        key="empty"
-                        initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={shouldReduceMotion ? undefined : { opacity: 0, y: -5 }}
-                        transition={{ duration: 0.25, ease: "easeOut" }}
-                        className="space-y-4"
-                        >
-                        <div className="flex items-center gap-2 text-xs text-slate-500">
-                            <Filter className="h-4 w-4 text-[#007FAF]" />
-                            No records match the current selection.
-                        </div>
-
-                        <ChecklistEmptyState onReset={resetFilters} />
-                        </motion.div>
-                    )}
-                    </AnimatePresence>
-
-                    {filteredRecords.length > 0 && (
-                    <p className="mt-4 flex items-center gap-2 text-xs leading-5 text-slate-400">
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#00A859]" />
-                        Results reflect recorded checklist information for this selection.
-                    </p>
-                    )}
-        </section>
-
-        <section className="mt-6">
-            <ChecklistCTA
-                service={service}
-                serviceDate={
-                period === "custom" && startDate && startDate === endDate
-                    ? startDate
-                    : undefined
-                }
-            />
-        </section>
+      <section className="mt-6">
+        <ChecklistCTA
+          service={service}
+          serviceDate={
+            period === "custom" && startDate && startDate === endDate
+              ? startDate
+              : undefined
+          }
+        />
+      </section>
     </div>
   );
 };

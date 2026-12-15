@@ -48,7 +48,7 @@ const periods: {
 ];
 
 const inputClassName =
-  "mt-2.5 block h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-[#0C2340] shadow-sm shadow-slate-900/[0.02] outline-none transition duration-200 hover:border-slate-300 focus:border-[#00A3E0] focus:ring-4 focus:ring-[#00A3E0]/10";
+  "mt-2.5 block h-12 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#102137] px-3.5 text-sm text-[#0C2340] dark:text-slate-100 shadow-sm shadow-slate-900/[0.02] dark:shadow-black/20 outline-none transition duration-200 hover:border-slate-300 dark:border-slate-600 dark:border-slate-600 dark:hover:border-slate-600 focus:border-[#00A3E0] focus:ring-4 focus:ring-[#00A3E0]/10";
 
 export const ReportingControls = ({
   period,
@@ -78,7 +78,7 @@ export const ReportingControls = ({
   return (
     <section
       aria-labelledby="reporting-period-title"
-      className="group relative isolate overflow-hidden rounded-[26px] border border-slate-200/80 bg-white shadow-[0_20px_65px_-45px_rgba(12,35,64,0.28)] sm:rounded-[30px]"
+      className="group relative isolate overflow-hidden rounded-[26px] border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#102137] shadow-[0_20px_65px_-45px_rgba(12,35,64,0.28)] dark:border-slate-700/70 dark:bg-[#0B1B2D] dark:shadow-black/20 sm:rounded-[30px]"
     >
       {/* Subtle decorative atmosphere */}
       <div
@@ -108,19 +108,19 @@ export const ReportingControls = ({
                 Reporting period
               </span>
               <span className="h-1 w-1 rounded-full bg-slate-300" />
-              <span className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500 dark:text-slate-400">
                 Filter records
               </span>
             </div>
 
             <h2
               id="reporting-period-title"
-              className="mt-2 text-xl font-bold tracking-[-0.03em] text-[#0C2340] sm:text-2xl"
+              className="mt-2 text-xl font-bold tracking-[-0.03em] text-[#0C2340] dark:text-slate-100 sm:text-2xl"
             >
               Choose your reporting view
             </h2>
 
-            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500 sm:leading-7">
+            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500 dark:text-slate-400 sm:leading-7">
               Narrow your checklist records to the period you want to
               review. Your selection determines the reporting timeframe.
             </p>
@@ -130,10 +130,10 @@ export const ReportingControls = ({
         {/* Period selection */}
         <div className="mt-7">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h3 className="text-xs font-bold text-[#0C2340]">
+            <h3 className="text-xs font-bold text-[#0C2340] dark:text-slate-100">
               Select a timeframe
             </h3>
-            <span className="text-[10px] font-medium text-slate-400">
+            <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500 dark:text-slate-400">
               Choose one
             </span>
           </div>
@@ -149,10 +149,10 @@ export const ReportingControls = ({
                   type="button"
                   aria-pressed={active}
                   onClick={() => onPeriodChange(option.value)}
-                  className={`group/period relative flex min-h-[132px] flex-col overflow-hidden rounded-2xl border p-4 text-left outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2 sm:p-5 ${
+                  className={`group/period relative flex min-h-[132px] flex-col overflow-hidden rounded-2xl border p-4 text-left outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#00A3E0] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1B2D] sm:p-5 ${
                     active
-                      ? "border-[#00A3E0]/50 bg-[#00A3E0]/[0.055]"
-                      : "border-slate-200/80 bg-white hover:border-[#00A3E0]/35 hover:bg-slate-50/80"
+                      ? "border-[#00A3E0]/50 bg-[#00A3E0]/[0.055] dark:bg-[#00A3E0]/[0.10]"
+                      : "border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#102137] hover:border-[#00A3E0]/35 hover:bg-slate-50 dark:bg-[#14283D]/80 dark:hover:bg-slate-800/70"
                   }`}
                 >
                   {active && (
@@ -181,7 +181,7 @@ export const ReportingControls = ({
                       className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors duration-200 ${
                         active
                           ? "bg-[#00A3E0]/10 text-[#007FAF]"
-                          : "bg-slate-100 text-slate-500 group-hover/period:bg-[#00A3E0]/[0.07] group-hover/period:text-[#007FAF]"
+                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover/period:bg-[#00A3E0]/[0.07] group-hover/period:text-[#007FAF]"
                       }`}
                     >
                       <Icon className="h-[19px] w-[19px]" />
@@ -191,7 +191,7 @@ export const ReportingControls = ({
                       className={`flex h-5 w-5 items-center justify-center rounded-full border transition-colors duration-200 ${
                         active
                           ? "border-[#00A3E0] bg-[#00A3E0] text-white"
-                          : "border-slate-300 bg-white text-transparent"
+                          : "border-slate-300 dark:border-slate-600 dark:border-slate-600 bg-white dark:bg-[#102137] text-transparent"
                       }`}
                     >
                       {active && (
@@ -200,7 +200,7 @@ export const ReportingControls = ({
                     </span>
                   </div>
 
-                  <span className="mt-4 flex items-center gap-2 text-sm font-bold text-[#0C2340]">
+                  <span className="mt-4 flex items-center gap-2 text-sm font-bold text-[#0C2340] dark:text-slate-100">
                     {option.label}
                     {active && (
                       <motion.span
@@ -213,7 +213,7 @@ export const ReportingControls = ({
                     )}
                   </span>
 
-                  <span className="mt-1 text-xs leading-5 text-slate-500">
+                  <span className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
                     {option.description}
                   </span>
                 </button>
@@ -223,25 +223,25 @@ export const ReportingControls = ({
         </div>
 
         {/* Date selector */}
-        <div className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5">
+        <div className="mt-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#14283D]/70 dark:bg-[#0D2034] p-4 sm:p-5">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#007FAF] shadow-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#102137] text-[#007FAF] shadow-sm">
               <CalendarDays className="h-4 w-4" />
             </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-bold text-[#0C2340]">
+                <h3 className="text-sm font-bold text-[#0C2340] dark:text-slate-100">
                   Choose your dates
                 </h3>
                 {selectedPeriod && (
-                  <span className="rounded-full border border-[#00A3E0]/15 bg-white px-2.5 py-1 text-[10px] font-semibold text-[#007FAF]">
+                  <span className="rounded-full border border-[#00A3E0]/15 bg-white dark:bg-[#102137] px-2.5 py-1 text-[10px] font-semibold text-[#007FAF]">
                     {selectedPeriod.eyebrow}
                   </span>
                 )}
               </div>
 
-              <p className="mt-1 text-xs leading-5 text-slate-500">
+              <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
                 {period === "weekly" &&
                   "Select a week to review records from Monday through Sunday."}
                 {period === "monthly" &&
@@ -273,7 +273,7 @@ export const ReportingControls = ({
                 <div className="max-w-sm">
                   <label
                     htmlFor="report-week"
-                    className="text-xs font-semibold text-[#0C2340]"
+                    className="text-xs font-semibold text-[#0C2340] dark:text-slate-100"
                   >
                     Select week
                   </label>
@@ -288,7 +288,7 @@ export const ReportingControls = ({
                     className={inputClassName}
                   />
 
-                  <p className="mt-2 text-[11px] leading-5 text-slate-400">
+                  <p className="mt-2 text-[11px] leading-5 text-slate-400 dark:text-slate-500 dark:text-slate-400">
                     The reporting week runs from Monday to Sunday.
                   </p>
                 </div>
@@ -298,7 +298,7 @@ export const ReportingControls = ({
                 <div className="max-w-sm">
                   <label
                     htmlFor="report-month"
-                    className="text-xs font-semibold text-[#0C2340]"
+                    className="text-xs font-semibold text-[#0C2340] dark:text-slate-100"
                   >
                     Select month
                   </label>
@@ -313,7 +313,7 @@ export const ReportingControls = ({
                     className={inputClassName}
                   />
 
-                  <p className="mt-2 text-[11px] leading-5 text-slate-400">
+                  <p className="mt-2 text-[11px] leading-5 text-slate-400 dark:text-slate-500 dark:text-slate-400">
                     Includes the entire selected calendar month.
                   </p>
                 </div>
@@ -324,7 +324,7 @@ export const ReportingControls = ({
                   <div>
                     <label
                       htmlFor="report-start"
-                      className="text-xs font-semibold text-[#0C2340]"
+                      className="text-xs font-semibold text-[#0C2340] dark:text-slate-100"
                     >
                       Start date
                     </label>
@@ -345,7 +345,7 @@ export const ReportingControls = ({
                   <div>
                     <label
                       htmlFor="report-end"
-                      className="text-xs font-semibold text-[#0C2340]"
+                      className="text-xs font-semibold text-[#0C2340] dark:text-slate-100"
                     >
                       End date
                     </label>
@@ -395,7 +395,7 @@ export const ReportingControls = ({
 
         {/* Footer */}
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="flex items-center gap-2 text-[11px] leading-5 text-slate-400">
+          <p className="flex items-center gap-2 text-[11px] leading-5 text-slate-400 dark:text-slate-500 dark:text-slate-400">
             <ShieldCheckIcon />
             Reports reflect recorded checklist results.
           </p>

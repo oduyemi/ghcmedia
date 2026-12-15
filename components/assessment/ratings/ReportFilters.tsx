@@ -31,10 +31,10 @@ interface ReportFiltersProps {
 }
 
 const selectClassName =
-  "mt-2 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#0C2340] outline-none transition focus:border-[#00A3E0] focus:ring-2 focus:ring-[#00A3E0]/15 disabled:cursor-not-allowed disabled:bg-slate-50";
+  "mt-2 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#0C2340] outline-none transition focus:border-[#00A3E0] focus:ring-2 focus:ring-[#00A3E0]/15 disabled:cursor-not-allowed disabled:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800";
 
 const labelClassName =
-  "block text-xs font-semibold uppercase tracking-wide text-slate-500";
+  "block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400";
 
 export const ReportFilters = ({
   value,
@@ -82,19 +82,19 @@ export const ReportFilters = ({
   return (
     <section
       aria-label="Filter reports"
-      className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 ${className}`}
+      className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5 ${className}`}
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F7FC] text-[#0087BD]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F7FC] text-[#0087BD] dark:bg-[#00A3E0]/15 dark:text-[#41B6E6]">
             <SlidersHorizontal size={18} aria-hidden="true" />
           </span>
 
           <div>
-            <h3 className="font-bold text-[#0C2340]">
+            <h3 className="font-bold text-[#0C2340] dark:text-slate-100">
               Find a report
             </h3>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Narrow results by service, period, or report status.
             </p>
           </div>
@@ -103,10 +103,10 @@ export const ReportFilters = ({
         <div className="flex items-center gap-3">
           {typeof resultCount === "number" && (
             <span
-              className="text-sm text-slate-500"
+              className="text-sm text-slate-500 dark:text-slate-400"
               aria-live="polite"
             >
-              <span className="font-semibold text-[#0C2340]">
+              <span className="font-semibold text-[#0C2340] dark:text-slate-100">
                 {resultCount}
               </span>{" "}
               {resultCount === 1 ? "result" : "results"}
@@ -117,7 +117,7 @@ export const ReportFilters = ({
             type="button"
             onClick={resetFilters}
             disabled={!hasActiveFilters}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-[#0C2340] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-[#0C2340] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <RotateCcw size={15} aria-hidden="true" />
             Reset
@@ -126,10 +126,7 @@ export const ReportFilters = ({
       </div>
 
       <div className="mt-5">
-        <label
-          htmlFor="report-search"
-          className="sr-only"
-        >
+        <label htmlFor="report-search" className="sr-only">
           Search reports
         </label>
 
@@ -146,7 +143,7 @@ export const ReportFilters = ({
             value={value.search}
             onChange={(event) => update("search", event.target.value)}
             placeholder="Search by report title or description..."
-            className="min-h-12 w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-[#0C2340] outline-none transition placeholder:text-slate-400 focus:border-[#00A3E0] focus:bg-white focus:ring-2 focus:ring-[#00A3E0]/15"
+            className="min-h-12 w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-[#0C2340] outline-none transition placeholder:text-slate-400 focus:border-[#00A3E0] focus:bg-white focus:ring-2 focus:ring-[#00A3E0]/15 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-800"
           />
         </div>
       </div>
@@ -280,13 +277,13 @@ export const ReportFilters = ({
         )}
       </div>
 
-      <div className="mt-4 flex items-start gap-2 rounded-xl bg-[#F7F9FC] px-3.5 py-3">
+      <div className="mt-4 flex items-start gap-2 rounded-xl bg-[#F7F9FC] px-3.5 py-3 dark:bg-slate-800/80">
         <Filter
           size={15}
-          className="mt-0.5 shrink-0 text-slate-400"
+          className="mt-0.5 shrink-0 text-slate-400 dark:text-slate-500"
           aria-hidden="true"
         />
-        <p className="text-xs leading-5 text-slate-500">
+        <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
           Only reports permitted for the current viewer should be
           returned by the data source. Filtering the interface is not
           a substitute for server-side access control.
@@ -294,4 +291,4 @@ export const ReportFilters = ({
       </div>
     </section>
   );
-}
+};

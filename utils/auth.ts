@@ -299,3 +299,4 @@ export async function getCurrentUserFromToken(token?: string) {
   if (currentVersion !== decoded.sessionVersion) return null;
   return user;
 }
+

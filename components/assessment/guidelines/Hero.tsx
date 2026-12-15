@@ -39,7 +39,7 @@ export const GuidelinesHero = () => {
         };
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#0C2340] text-white">
+    <section className="relative isolate overflow-hidden bg-[#0C2340] text-white dark:bg-[#071729]">
       {/* Background atmosphere */}
       <div
         aria-hidden="true"
@@ -169,7 +169,7 @@ export const GuidelinesHero = () => {
           >
             {/* Main guidelines card */}
             <div className="relative rounded-[26px] border border-white/15 bg-white/[0.08] p-2.5 shadow-[0_35px_100px_-35px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:rounded-[30px] sm:p-3">
-              <div className="rounded-[20px] border border-white/70 bg-[#F9FCFF] p-5 text-[#0C2340] sm:rounded-[24px] sm:p-7">
+              <div className="rounded-[20px] border border-white/70 bg-[#F9FCFF] p-5 text-[#0C2340] dark:border-slate-700 dark:bg-[#102137] dark:text-slate-100 sm:rounded-[24px] sm:p-7">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#007FAF]">
@@ -181,12 +181,12 @@ export const GuidelinesHero = () => {
                       Team guidelines
                     </h2>
 
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                       A shared standard for serving well
                     </p>
                   </div>
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F7FD] text-[#007FAF]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F7FD] text-[#007FAF] dark:bg-[#123B55] dark:text-[#70D8FF]">
                     <BookOpenCheck className="h-5 w-5" />
                   </div>
                 </div>
@@ -205,6 +205,7 @@ export const GuidelinesHero = () => {
                         r="49"
                         fill="none"
                         stroke="#E4EEF4"
+                        className="dark:stroke-slate-700"
                         strokeWidth="9"
                       />
 
@@ -234,7 +235,7 @@ export const GuidelinesHero = () => {
                       <span className="block text-2xl font-bold tracking-tight sm:text-3xl">
                         3
                       </span>
-                      <span className="mt-0.5 block text-[10px] text-slate-500">
+                      <span className="mt-0.5 block text-[10px] text-slate-500 dark:text-slate-400">
                         Core values
                       </span>
                     </div>
@@ -246,7 +247,7 @@ export const GuidelinesHero = () => {
                         key={item.label}
                         className="flex items-center justify-between gap-2 text-xs"
                       >
-                        <span className="flex items-center gap-2 text-slate-600">
+                        <span className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
                           <span
                             className={`h-2 w-2 rounded-full ${item.color}`}
                           />
@@ -263,13 +264,13 @@ export const GuidelinesHero = () => {
                 </div>
 
                 {/* Guideline principles */}
-                <div className="mt-7 border-t border-slate-200 pt-5">
+                <div className="mt-7 border-t border-slate-200 pt-5 dark:border-slate-700">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs font-bold text-[#0C2340]">
+                    <p className="text-xs font-bold text-[#0C2340] dark:text-slate-100">
                       How we grow together
                     </p>
 
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-slate-400 dark:text-slate-500">
                       Our shared commitment
                     </span>
                   </div>
@@ -310,20 +311,20 @@ export const GuidelinesHero = () => {
                         }}
                         className="flex items-center gap-3"
                       >
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E7F7FD] text-[10px] font-bold text-[#007FAF]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E7F7FD] text-[10px] font-bold text-[#007FAF] dark:bg-[#123B55] dark:text-[#70D8FF]">
                           {item.number}
                         </span>
 
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-[#0C2340]">
+                          <p className="text-xs font-semibold text-[#0C2340] dark:text-slate-100">
                             {item.title}
                           </p>
-                          <p className="mt-0.5 text-[10px] leading-4 text-slate-500">
+                          <p className="mt-0.5 text-[10px] leading-4 text-slate-500 dark:text-slate-400">
                             {item.description}
                           </p>
                         </div>
 
-                        <div className="hidden h-1.5 w-12 shrink-0 overflow-hidden rounded-full bg-slate-100 sm:block">
+                        <div className="hidden h-1.5 w-12 shrink-0 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700 sm:block">
                           <motion.div
                             initial={
                               shouldReduceMotion ? false : { width: 0 }
@@ -347,7 +348,7 @@ export const GuidelinesHero = () => {
                     ))}
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[10px] text-slate-400">
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[10px] text-slate-400 dark:border-slate-700 dark:text-slate-500">
                     <span>One team. Shared purpose.</span>
 
                     <span className="inline-flex items-center gap-1.5 text-[#007FAF]">
@@ -380,7 +381,7 @@ export const GuidelinesHero = () => {
                   <p className="truncate text-xs font-bold text-white">
                     Ready to serve
                   </p>
-                  <p className="mt-0.5 text-[10px] text-slate-400">
+                  <p className="mt-0.5 text-[10px] text-slate-400 dark:text-slate-500">
                     Personal preparation
                   </p>
                 </div>
@@ -421,7 +422,7 @@ export const GuidelinesHero = () => {
                 <p className="text-xs font-bold text-white">
                   Shared commitment
                 </p>
-                <p className="mt-0.5 text-[10px] text-slate-400">
+                <p className="mt-0.5 text-[10px] text-slate-400 dark:text-slate-500">
                   Learn. Improve. Serve.
                 </p>
               </div>
@@ -440,3 +441,4 @@ export const GuidelinesHero = () => {
     </section>
   );
 };
+

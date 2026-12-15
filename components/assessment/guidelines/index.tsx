@@ -1,39 +1,37 @@
+
 import type { ReactNode } from "react";
 import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import type { GuidelineSectionData } from "@/data/guidelines";
 import { GuidelinesMotion } from "./Motion";
-
 
 type GuidelinesSectionProps = {
   section: GuidelineSectionData;
   children?: ReactNode;
 };
 
-
-
 const accents = [
   {
     color: "#00A3E0",
-    soft: "bg-[#00A3E0]/10",
-    text: "text-[#007FAF]",
+    soft: "bg-[#00A3E0]/10 dark:bg-[#00A3E0]/15",
+    text: "text-[#007FAF] dark:text-[#41B6E6]",
     border: "border-[#00A3E0]/20",
   },
   {
     color: "#00A859",
-    soft: "bg-[#00A859]/10",
-    text: "text-[#00864A]",
+    soft: "bg-[#00A859]/10 dark:bg-[#00A859]/15",
+    text: "text-[#00864A] dark:text-[#43D99A]",
     border: "border-[#00A859]/20",
   },
   {
     color: "#E87722",
-    soft: "bg-[#E87722]/10",
-    text: "text-[#C65D13]",
+    soft: "bg-[#E87722]/10 dark:bg-[#E87722]/15",
+    text: "text-[#C65D13] dark:text-[#FFAD70]",
     border: "border-[#E87722]/20",
   },
   {
     color: "#41B6E6",
-    soft: "bg-[#41B6E6]/15",
-    text: "text-[#007FAF]",
+    soft: "bg-[#41B6E6]/15 dark:bg-[#41B6E6]/15",
+    text: "text-[#007FAF] dark:text-[#65CFF5]",
     border: "border-[#41B6E6]/25",
   },
 ];
@@ -56,7 +54,7 @@ export const Guidelines = ({
       id={`guideline-${section.number}`}
       className="group relative scroll-mt-8 py-7 first:pt-0 sm:py-10"
     >
-      <div className="relative overflow-hidden rounded-[26px] border border-slate-200/80 bg-white shadow-[0_12px_40px_-32px_rgba(12,35,64,0.4)] transition-[border-color,box-shadow] duration-500 group-hover:border-slate-300 group-hover:shadow-[0_26px_65px_-42px_rgba(12,35,64,0.5)] sm:rounded-[32px]">
+      <div className="relative overflow-hidden rounded-[26px] border border-slate-200/80 bg-white shadow-[0_12px_40px_-32px_rgba(12,35,64,0.4)] transition-[border-color,box-shadow] duration-500 group-hover:border-slate-300 group-hover:shadow-[0_26px_65px_-42px_rgba(12,35,64,0.5)] dark:border-slate-700/80 dark:bg-[#102137] dark:shadow-[0_12px_40px_-32px_rgba(0,0,0,0.7)] dark:group-hover:border-slate-600 dark:group-hover:shadow-[0_26px_65px_-42px_rgba(0,0,0,0.8)] sm:rounded-[32px]">
         {/* Ambient color */}
         <div
           aria-hidden="true"
@@ -91,7 +89,7 @@ export const Guidelines = ({
                 strokeWidth={1.8}
               />
 
-              <span className="absolute -bottom-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#0C2340] text-[9px] font-extrabold text-white shadow-sm">
+              <span className="absolute -bottom-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#0C2340] text-[9px] font-extrabold text-white shadow-sm dark:border-[#102137] dark:bg-[#00A3E0]">
                 {String(section.number).padStart(2, "0")}
               </span>
             </div>
@@ -104,19 +102,19 @@ export const Guidelines = ({
                   Guideline {String(section.number).padStart(2, "0")}
                 </span>
 
-                <span className="h-1 w-1 rounded-full bg-slate-300" />
+                <span className="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-600" />
 
-                <span className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                <span className="text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">
                   Media Team Handbook
                 </span>
               </div>
 
-              <h2 className="mt-2 text-xl font-extrabold leading-tight tracking-[-0.035em] text-[#0C2340] sm:text-2xl lg:text-[1.75rem]">
+              <h2 className="mt-2 text-xl font-extrabold leading-tight tracking-[-0.035em] text-[#0C2340] dark:text-slate-100 sm:text-2xl lg:text-[1.75rem]">
                 {section.title}
               </h2>
 
               {section.description && (
-                <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
+                <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base sm:leading-8">
                   {section.description}
                 </p>
               )}
@@ -124,7 +122,7 @@ export const Guidelines = ({
 
             <div
               aria-hidden="true"
-              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-400 transition-all duration-300 group-hover:rotate-45 group-hover:border-[#0C2340] group-hover:bg-[#0C2340] group-hover:text-white sm:flex"
+              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-400 transition-all duration-300 group-hover:rotate-45 group-hover:border-[#0C2340] group-hover:bg-[#0C2340] group-hover:text-white dark:border-slate-700 dark:text-slate-500 dark:group-hover:border-[#00A3E0] dark:group-hover:bg-[#00A3E0] dark:group-hover:text-white sm:flex"
             >
               <ArrowUpRight className="h-4 w-4" />
             </div>
@@ -137,8 +135,10 @@ export const Guidelines = ({
                 {section.paragraphs.map((paragraph, index) => (
                   <p
                     key={paragraph}
-                    className={`text-sm leading-7 text-slate-600 sm:text-[15px] sm:leading-8 ${
-                      index === 0 ? "text-slate-700" : ""
+                    className={`text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-[15px] sm:leading-8 ${
+                      index === 0
+                        ? "text-slate-700 dark:text-slate-200"
+                        : ""
                     }`}
                   >
                     {paragraph}
@@ -153,7 +153,7 @@ export const Guidelines = ({
                 {section.bullets.map((bullet) => (
                   <li
                     key={bullet}
-                    className="group/bullet flex items-start gap-3 rounded-2xl border border-transparent px-3 py-3 transition-colors duration-300 hover:border-slate-100 hover:bg-slate-50/80 sm:px-4"
+                    className="group/bullet flex items-start gap-3 rounded-2xl border border-transparent px-3 py-3 transition-colors duration-300 hover:border-slate-100 hover:bg-slate-50/80 dark:hover:border-slate-700 dark:hover:bg-slate-800/60 sm:px-4"
                   >
                     <span
                       className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${accent.soft} ${accent.text} transition-transform duration-300 group-hover/bullet:scale-110`}
@@ -161,7 +161,7 @@ export const Guidelines = ({
                       <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                     </span>
 
-                    <span className="text-sm leading-6 text-slate-600 sm:text-[15px] sm:leading-7">
+                    <span className="text-sm leading-6 text-slate-600 dark:text-slate-300 sm:text-[15px] sm:leading-7">
                       {bullet}
                     </span>
                   </li>
@@ -180,10 +180,10 @@ export const Guidelines = ({
                   </span>
 
                   <div>
-                    <h3 className="text-sm font-bold text-[#0C2340]">
+                    <h3 className="text-sm font-bold text-[#0C2340] dark:text-slate-100">
                       What to keep in mind
                     </h3>
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">
                       The details that make a difference
                     </p>
                   </div>
@@ -193,7 +193,7 @@ export const Guidelines = ({
                   {section.criteria.map((criterion, index) => (
                     <div
                       key={criterion.title}
-                      className="group/criterion relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#FAFCFE] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-white hover:shadow-[0_14px_30px_-24px_rgba(12,35,64,0.45)] sm:p-5"
+                      className="group/criterion relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#FAFCFE] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-white hover:shadow-[0_14px_30px_-24px_rgba(12,35,64,0.45)] dark:border-slate-700/80 dark:bg-[#0B1B2D] dark:hover:border-slate-600 dark:hover:bg-[#132940] dark:hover:shadow-[0_14px_30px_-24px_rgba(0,0,0,0.8)] sm:p-5"
                     >
                       <div className="flex items-start gap-3">
                         <span
@@ -203,11 +203,11 @@ export const Guidelines = ({
                         </span>
 
                         <div className="min-w-0 pt-0.5">
-                          <h4 className="text-sm font-bold leading-5 text-[#0C2340]">
+                          <h4 className="text-sm font-bold leading-5 text-[#0C2340] dark:text-slate-100">
                             {criterion.title}
                           </h4>
 
-                          <p className="mt-2 text-xs leading-6 text-slate-500 sm:text-sm">
+                          <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400 sm:text-sm">
                             {criterion.description}
                           </p>
                         </div>
@@ -229,23 +229,23 @@ export const Guidelines = ({
 
             {/* Closing note */}
             {section.closing && (
-              <div className="relative mt-7 overflow-hidden rounded-2xl border border-[#41B6E6]/20 bg-[#F2F9FD] p-4 sm:p-5">
+              <div className="relative mt-7 overflow-hidden rounded-2xl border border-[#41B6E6]/20 bg-[#F2F9FD] p-4 dark:border-[#41B6E6]/20 dark:bg-[#102B40] sm:p-5">
                 <div
                   aria-hidden="true"
                   className="absolute -right-5 -top-6 h-24 w-24 rounded-full bg-[#41B6E6]/10 blur-2xl"
                 />
 
                 <div className="relative flex items-start gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#007FAF] shadow-sm ring-1 ring-[#41B6E6]/15">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#007FAF] shadow-sm ring-1 ring-[#41B6E6]/15 dark:bg-[#173B55] dark:text-[#65CFF5] dark:shadow-none">
                     <Sparkles className="h-4 w-4" />
                   </span>
 
                   <div>
-                    <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#007FAF]">
+                    <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#007FAF] dark:text-[#65CFF5]">
                       Keep in mind
                     </p>
 
-                    <p className="mt-1.5 text-sm leading-7 text-[#34516A]">
+                    <p className="mt-1.5 text-sm leading-7 text-[#34516A] dark:text-slate-300">
                       {section.closing}
                     </p>
                   </div>

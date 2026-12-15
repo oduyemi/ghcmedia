@@ -102,7 +102,7 @@ const SidebarContent: MenuItem[] = [
         id: "assigned-services",
         name: "Assigned Services",
         icon: "solar:user-check-linear",
-        url: "/portal/assignments",
+        url: "/portal/assigned-services",
         subtitle: "Services assigned to you",
       },
       {
@@ -115,7 +115,7 @@ const SidebarContent: MenuItem[] = [
         id: "submit-assessment",
         name: "Submit Assessment",
         icon: "solar:clipboard-add-linear",
-        url: "/portal/assessments/new",
+        url: "/portal/submit-assessment",
       },
     ],
   },

@@ -16,19 +16,23 @@ const statusStyles: Record<
 > = {
   draft: {
     icon: FileEdit,
-    className: "border-slate-200 bg-slate-100 text-slate-600",
+    className:
+      "border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
   },
   "pending-review": {
     icon: Clock3,
-    className: "border-amber-200 bg-amber-50 text-amber-800",
+    className:
+      "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-300",
   },
   approved: {
     icon: ShieldCheck,
-    className: "border-sky-200 bg-sky-50 text-sky-800",
+    className:
+      "border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-400/20 dark:bg-sky-400/10 dark:text-sky-300",
   },
   published: {
     icon: CheckCircle2,
-    className: "border-emerald-200 bg-emerald-50 text-emerald-800",
+    className:
+      "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300",
   },
 };
 
@@ -55,4 +59,4 @@ export const StatusBadge = ({
       <span>{reportStatusLabels[status]}</span>
     </span>
   );
-}
+};

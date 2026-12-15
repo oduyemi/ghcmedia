@@ -8,7 +8,10 @@ import { ReportHistory } from "@/components/assessment/ratings/ReportHistory";
 import { ReportArchive } from "@/components/assessment/ratings/ReportArchive";
 import { RatingBands } from "@/components/assessment/ratings/RatingBands";
 import { SpecialProgrammes } from "@/components/assessment/ratings/SpecialProgrammes";
-import { ChecklistReports, type ChecklistReport } from "@/components/assessment/ratings/ChecklistReports";
+import {
+  ChecklistReports,
+  type ChecklistReport,
+} from "@/components/assessment/ratings/ChecklistReports";
 import ReportDetailDialog from "@/dialogs/ratings-detail-dialog";
 import { RatingsLoginDialog } from "@/dialogs/login-dialog";
 import { ReportFeedbackDialog } from "@/dialogs/feedback-dialog";
@@ -510,7 +513,7 @@ export const RatingsPageClient = ({
         aria-hidden={!isAuthenticated}
         inert={!isAuthenticated}
       >
-        <main className="min-h-screen overflow-x-clip bg-[#F7F9FC]">
+        <main className="min-h-screen overflow-x-clip bg-[#F7F9FC] dark:bg-[#071744]">
           <RatingsHero
             serviceAssessments={assessmentsCount}
             publishedReports={publicReports.length}
@@ -539,7 +542,7 @@ export const RatingsPageClient = ({
             <div className={alertWrapper}>
               <div
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 px-4 py-4 text-sm text-red-700"
+                className="rounded-xl border border-red-200 bg-red-50 px-4 py-4 text-sm text-red-700 dark:border-red-900/60 dark:bg-[#251D2A] dark:text-red-300"
               >
                 <p className="font-semibold">
                   Unable to load reports
@@ -550,7 +553,7 @@ export const RatingsPageClient = ({
                   type="button"
                   onClick={handleRatingsRetry}
                   disabled={isLoading}
-                  className="mt-3 inline-flex min-h-10 items-center rounded-lg font-semibold underline underline-offset-4 transition hover:text-red-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-3 inline-flex min-h-10 items-center rounded-lg font-semibold underline underline-offset-4 transition hover:text-red-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:text-red-200"
                 >
                   {isLoading ? "Retrying..." : "Try again"}
                 </button>
@@ -562,7 +565,7 @@ export const RatingsPageClient = ({
             <div className={alertWrapper}>
               <div
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 px-4 py-4 text-sm text-red-700"
+                className="rounded-xl border border-red-200 bg-red-50 px-4 py-4 text-sm text-red-700 dark:border-red-900/60 dark:bg-[#251D2A] dark:text-red-300"
               >
                 <p className="font-semibold">
                   Unable to load checklist reports
@@ -575,7 +578,7 @@ export const RatingsPageClient = ({
                   type="button"
                   onClick={handleChecklistRetry}
                   disabled={checklistReportsLoading}
-                  className="mt-3 inline-flex min-h-10 items-center rounded-lg font-semibold underline underline-offset-4 transition hover:text-red-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-3 inline-flex min-h-10 items-center rounded-lg font-semibold underline underline-offset-4 transition hover:text-red-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:text-red-200"
                 >
                   {checklistReportsLoading
                     ? "Retrying..."
@@ -619,7 +622,7 @@ export const RatingsPageClient = ({
               <button
                 type="button"
                 onClick={() => setSelectedService("all")}
-                className="min-h-10 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#0C2340] transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+                className="min-h-10 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#0C2340] transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0] dark:border-white/10 dark:bg-[#101F40] dark:text-slate-100 dark:hover:bg-[#17294D]"
               >
                 Show all services
               </button>
@@ -662,14 +665,14 @@ export const RatingsPageClient = ({
         <div
           role="status"
           aria-live="polite"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C2340]/25 px-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C2340]/25 px-4 backdrop-blur-[2px] dark:bg-[#020817]/60"
         >
-          <div className="flex w-full max-w-xs items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+          <div className="flex w-full max-w-xs items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-[#101F40]">
             <span
               aria-hidden="true"
-              className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-slate-200 border-t-[#00A3E0]"
+              className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-slate-200 border-t-[#00A3E0] dark:border-slate-700 dark:border-t-[#00A3E0]"
             />
-            <p className="text-sm font-medium text-[#0C2340]">
+            <p className="text-sm font-medium text-[#0C2340] dark:text-slate-100">
               Verifying your session...
             </p>
           </div>
@@ -679,7 +682,7 @@ export const RatingsPageClient = ({
       {sessionChecked && !isAuthenticated && (
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-40 bg-[#0C2340]/25 backdrop-blur-[2px]"
+          className="fixed inset-0 z-40 bg-[#0C2340]/25 backdrop-blur-[2px] dark:bg-[#020817]/60"
         />
       )}
 
